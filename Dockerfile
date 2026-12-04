@@ -25,6 +25,7 @@ RUN useradd --create-home --uid 1000 ods && mkdir -p /app/dados && chown ods /ap
 # 5. Copia o código e instala o app com a interface web
 COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
+COPY demo ./demo
 RUN pip install ".[app]"
 
 USER ods

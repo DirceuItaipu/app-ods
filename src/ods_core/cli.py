@@ -6,6 +6,7 @@ ods banco atualizar                # cria/atualiza as tabelas (ODS_BANCO_URL)
 ods banco backup [PASTA]           # cópia consistente do banco SQLite (padrão: backups/)
 ods referencia importar ORIGEM     # importa a base ODS Brasil (pasta CSV, .xlsx ou "padrao")
 ods admin criar                    # cria um administrador (a senha é digitada, sem eco)
+ods demo carregar [ARQUIVO]         # ciclo de demonstração (dados anonimizados de demo/)
 ods historico reprocessar ANO --respostas ARQ[:ANO] … --programas CSV [--areas CSV]
                                    [--diretorias CSV] [--comparacao SAIDA.xlsx]
 """
@@ -61,6 +62,9 @@ def main(argv: list[str] | None = None) -> int:
     p_ref.add_argument("origem", help='pasta CSV, arquivo .xlsx ou "padrao" (base distribuída)')
     p_admin = sub.add_parser("admin", help="administradores")
     p_admin.add_argument("acao", choices=["criar"])
+    p_demo = sub.add_parser("demo", help="carrega a demonstração (dados anonimizados)")
+    p_demo.add_argument("acao", choices=["carregar"])
+    p_demo.add_argument("arquivo", nargs="?")
     p_hist = sub.add_parser("historico", help="reprocessamento de ciclos antigos (§6.10)")
     p_hist.add_argument("acao", choices=["reprocessar"])
     p_hist.add_argument("ano", type=int)
@@ -111,7 +115,29 @@ def main(argv: list[str] | None = None) -> int:
         return _criar_admin()
     if args.comando == "historico":
         return _reprocessar(args)
+    if args.comando == "demo":
+        return _carregar_demo(args.arquivo)
     print(f"App ODS {__version__}")
+    return 0
+
+
+def _carregar_demo(arquivo: str | None) -> int:
+    from ods_core.banco.demo import ARQUIVO_PADRAO, carregar_demo
+    from ods_core.banco.sessao import criar_motor, fabrica_sessoes, migrar
+
+    motor = criar_motor()
+    migrar(motor)
+    with fabrica_sessoes(motor)() as s:
+        try:
+            proc = carregar_demo(s, arquivo or ARQUIVO_PADRAO)
+        except (ValueError, FileNotFoundError) as e:
+            print(f"Não foi possível carregar a demonstração: {e}")
+            return 1
+        s.commit()
+        print(
+            f"Demonstração carregada: ciclo 2024, processamento nº {proc.id}. "
+            "Abra o app e veja Painel de resultados."
+        )
     return 0
 
 

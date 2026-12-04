@@ -5,6 +5,7 @@ dados_privados/
 dados/
 backups/
 *.xlsx
+!demo/respostas_demo_cognito.xlsx
 *.xls
 *.csv
 !src/ods_core/referencia/**/*.csv
