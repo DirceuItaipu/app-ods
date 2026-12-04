@@ -19,6 +19,7 @@ from ods_core.banco.agregacao import (
 )
 from ods_core.banco.exportacao import csv_zip, excel, power_bi
 from ods_core.banco.modelos import Artefato, Programa, ProgramaProcessado
+from ods_core.banco.relatorio import docx_para_pdf, gerar_docx, libreoffice
 from ods_core.graficos import CORES, dendrograma, mapa_perceptual
 
 ORDEM = ["Alta", "Média", "Baixa", "Não aderente"]
@@ -231,15 +232,26 @@ def pagina() -> None:
                     from ods_core.banco.modelos import Processamento
 
                     p = s.get(Processamento, proc_id)
+                    with st.spinner("Gerando relatório e arquivos…"):
+                        docx = gerar_docx(s, p, anonimo)
+                        relatorios = {"Relatório técnico (Word)": (docx, "docx")}
+                        if libreoffice():
+                            relatorios["Relatório técnico (PDF)"] = (docx_para_pdf(docx), "pdf")
                     st.session_state["exportacao"] = {
                         "proc": proc_id,
                         "anonimo": anonimo,
                         "arquivos": {
+                            **relatorios,
                             "Excel (resultados completos)": (excel(s, p, anonimo), "xlsx"),
                             "CSV (zip)": (csv_zip(s, p, anonimo), "zip"),
                             "Power BI — formato 2023/2024 (zip)": (power_bi(s, p, anonimo), "zip"),
                         },
                     }
+            if not libreoffice():
+                st.caption(
+                    "O PDF do relatório é gerado na versão Docker do app (com LibreOffice). "
+                    "Aqui, use o Word e salve como PDF."
+                )
             pronto = st.session_state.get("exportacao")
             if pronto and pronto["proc"] == proc_id:
                 st.caption(

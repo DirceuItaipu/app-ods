@@ -12,6 +12,14 @@ import matplotlib
 
 matplotlib.use("Agg")  # sem janela: gera arquivos
 import matplotlib.pyplot as plt  # noqa: E402
+
+# Mesma família do relatório (Arial no Word; Liberation Sans, de mesmas medidas, no contêiner).
+from matplotlib import font_manager  # noqa: E402
+
+_instaladas = {f.name for f in font_manager.fontManager.ttflist}
+plt.rcParams["font.family"] = [
+    f for f in ("Arial", "Liberation Sans", "DejaVu Sans") if f in _instaladas
+] or ["sans-serif"]
 import numpy as np  # noqa: E402
 from scipy.cluster.hierarchy import dendrogram  # noqa: E402
 
@@ -50,16 +58,21 @@ def mapa_perceptual(artefato: dict, titulo: str = "") -> bytes | None:
     fig, ax = plt.subplots(figsize=(7.5, 5.5))
     ax.axhline(0, color="#bbbbbb", lw=0.8, ls="--")
     ax.axvline(0, color="#bbbbbb", lw=0.8, ls="--")
-    for i, ods in enumerate(linhas["indice"]):
-        cor = CORES_GRUPO[grupos[i] % len(CORES_GRUPO)] if grupos is not None else "#3b6fb6"
-        ax.scatter(xl[i, 0], xl[i, 1], s=36, color=cor, zorder=3)
-        ax.annotate(
-            f"ODS {ods}",
-            (xl[i, 0], xl[i, 1]),
-            xytext=(4, 3),
-            textcoords="offset points",
-            fontsize=8,
+    # ODS no mesmo ponto ganham um rótulo só ("ODS 2, 4, 5"), para não empilhar texto.
+    pontos: dict[tuple[float, float], list[int]] = {}
+    for i in range(len(xl)):
+        pontos.setdefault((round(xl[i, 0], 3), round(xl[i, 1], 3)), []).append(i)
+    for (x, y), indices in pontos.items():
+        cor = (
+            CORES_GRUPO[grupos[indices[0]] % len(CORES_GRUPO)] if grupos is not None else "#3b6fb6"
         )
+        ax.scatter(x, y, s=36 + 8 * (len(indices) - 1), color=cor, zorder=3)
+        nomes = [str(linhas["indice"][i]) for i in indices]
+        texto = "ODS " + ", ".join(nomes) if len(nomes) <= 6 else f"ODS {', '.join(nomes[:6])}…"
+        ax.annotate(
+            texto, (x, y), xytext=(5, 4), textcoords="offset points", fontsize=7.5, color="#333333"
+        )
+    # Categorias: nome sempre ACIMA do losango (os ODS ficam abaixo dos pontos).
     for j, cat in enumerate(colunas["indice"]):
         ax.scatter(
             xc[j, 0],
@@ -71,13 +84,15 @@ def mapa_perceptual(artefato: dict, titulo: str = "") -> bytes | None:
             zorder=4,
         )
         g = grupos_cat.get(cat)
+        dy = 9
         ax.annotate(
             f"{cat}" + (f" (grupo {g})" if g else ""),
             (xc[j, 0], xc[j, 1]),
-            xytext=(5, -10),
+            xytext=(6, dy),
             textcoords="offset points",
-            fontsize=9,
+            fontsize=8.5,
             weight="bold",
+            bbox={"boxstyle": "round,pad=0.15", "fc": "white", "ec": "none", "alpha": 0.8},
         )
     ax.set_xlabel(f"Dimensão 1 ({inercia[0]:.1f}% da inércia)")
     ax.set_ylabel(f"Dimensão 2 ({inercia[1]:.1f}% da inércia)")

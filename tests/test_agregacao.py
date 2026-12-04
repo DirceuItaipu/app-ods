@@ -237,3 +237,36 @@ def test_artefatos_permitem_redesenhar_os_graficos(ciclo_processado):
         mapa = mapa_perceptual(a.conteudo)
         assert mapa is None or mapa[:4] == b"\x89PNG"
     assert desenhados >= 1
+
+
+def test_relatorio_word(ciclo_processado):
+    import io
+
+    from docx import Document
+
+    from ods_core.banco.relatorio import docx_para_pdf, gerar_docx, libreoffice
+
+    s, _, proc, _, _ = ciclo_processado
+    agregar_processamento(s, proc)
+    dados = gerar_docx(s, proc, anonimizar=True)
+    doc = Document(io.BytesIO(dados))
+    titulos = [p.text for p in doc.paragraphs if p.style.name.startswith("Heading")]
+    for t in (
+        "Sumário",
+        "Introdução",
+        "Análise de concordância",
+        "Análise de significância",
+        "Análise de correspondência e clusterização",
+        "Agregação por nível da estrutura",
+        "Revisões do administrador",
+        "Anexo — parâmetros e versões",
+    ):
+        assert t in titulos
+    texto = "\n".join(p.text for p in doc.paragraphs) + "".join(
+        c.text for t in doc.tables for r in t.rows for c in r.cells
+    )
+    assert "Gestora" not in texto and "Gestor 1" in texto  # anonimizado
+    assert "VERSÃO PRELIMINAR" in texto  # ainda não publicado
+    assert len(doc.inline_shapes) >= 3  # mapas e dendrogramas
+    if libreoffice():  # só onde o LibreOffice existe (imagem Docker)
+        assert docx_para_pdf(dados)[:4] == b"%PDF"

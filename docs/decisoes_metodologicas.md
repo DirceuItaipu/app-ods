@@ -35,6 +35,16 @@ refletida no código e nos testes.
 | M15 | 04/12/2026 | ODS 18: as 10 metas nacionais (18.1–18.10) entram com o próprio código. Total do questionário: 179 itens. Indicador ODS Brasil extraído da API pública da plataforma (`objetivo/MetadadosAPIMeta`), com data de extração registrada na versão. |
 | M16 | 04/12/2026 | **Critérios padrão de fábrica** = textos do formulário 2024 (169 metas × 4 níveis, extraídos do formulário público por leitura, sem envio), com as correções da §5.1: "Alta" reescrito para 4.a, 4.b, 8.4, 12.2, 15.7, 15.c, 17.9 e 17.10 (antes idênticos em pares; quando o indicador oficial é o mesmo, o texto distingue o foco de cada meta); 11.c passa a citar o indicador 11.c.1; links apontam para a página de cada objetivo. ODS 18: "Alta" novo citando os dois primeiros indicadores de cada meta; Média, Baixa e Não se Aplica genéricos. O título da meta 1.4 vem da base ODS Brasil (o erro era do formulário). Revisado e aprovado pelo mantenedor. |
 
+## Fase 5 — agregação, revisão, publicação e saídas
+
+| # | Data | Decisão |
+|---|---|---|
+| M17 | 04/12/2026 | Agregação padrão: os **filhos diretos** de cada unidade são os programas ligados a ela e as suas subunidades (com o rótulo efetivo de cada uma); a organização agrega as unidades-raiz e os programas sem unidade. Vale o rótulo revisado, quando houver. |
+| M18 | 04/12/2026 | Nível com **um só filho herda os rótulos** dele (regra `filho_unico`); tabela em que todos os filhos têm o mesmo rótulo em todos os ODS recebe esse rótulo (`categoria_unica`), sem ANACOR. |
+| M19 | 04/12/2026 | Recalcular a agregação **preserva as revisões** já feitas nos agregados (mesma unidade, ODS e método). |
+| M20 | 04/12/2026 | Visibilidade: o administrador vê o último processamento (prévia); gerência, leitor e gestor veem apenas o **publicado** — o gestor, só os próprios programas. |
+| M21 | 04/12/2026 | Relatório técnico segue a estrutura do Relatório de Execução ODS (coleta, limpeza, concordância, significância, ANACOR e clusterização por unidade, quadro geral por nível), acrescido de orçamento, revisões e anexo de parâmetros; gestores anonimizados por padrão; PDF gerado pelo LibreOffice na imagem Docker. |
+
 ## Resultados de referência (ciclo 2024)
 
 - Inclusão/exclusão: 69 de 69 programas decididos coincidem com a publicação; 14 exclusões por não significância.
