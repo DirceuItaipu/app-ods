@@ -232,3 +232,32 @@ def test_reprocessamento_2024_concorda_com_o_publicado(tmp_path):
     assert resumo.loc["programa", "entidades_reprocessadas"] == 77
     assert resumo.loc["programa", "concordancia"] >= 0.88
     assert resumo.loc["unidade", "concordancia"] >= 0.70
+
+
+DC_2023 = ARQUIVO.parent / "Questionario_DC_2023.xlsx"
+
+
+def test_reprocessamento_2023_concorda_com_o_publicado(tmp_path):
+    if not (DC_2023.exists() and RS.exists() and AREAS.exists() and PUBLICADOS.exists()):
+        pytest.skip("arquivos do reprocessamento 2023 ausentes")
+    from ods_core.banco.cadastros import criar_organizacao
+    from ods_core.banco.historico import ler_publicado, reprocessar_ano, resumo_comparacao
+    from ods_core.banco.sessao import criar_motor, fabrica_sessoes, migrar
+
+    motor = criar_motor(f"sqlite:///{tmp_path / 'h23.db'}")
+    migrar(motor)
+    with fabrica_sessoes(motor)() as s:
+        org = criar_organizacao(s, "Teste")
+        _, comp = reprocessar_ano(
+            s,
+            org,
+            2023,
+            [(str(DC_2023), None), (str(RS), 2023)],
+            ler_publicado(PUBLICADOS),
+            ler_publicado(AREAS),
+            ler_publicado(DIRETORIAS),
+        )
+    resumo = resumo_comparacao(comp).set_index("nivel")
+    assert resumo.loc["programa", "entidades_reprocessadas"] == 58
+    assert resumo.loc["programa", "concordancia"] >= 0.87
+    assert resumo.loc["unidade", "entidades_reprocessadas"] == 10

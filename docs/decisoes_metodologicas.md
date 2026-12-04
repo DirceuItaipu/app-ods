@@ -50,12 +50,13 @@ refletida no código e nos testes.
 | # | Data | Decisão |
 |---|---|---|
 | M22 | 04/12/2026 | Ciclos históricos montados a partir das tabelas publicadas (programas, áreas, diretorias): diretoria → áreas, identificando a diretoria pelo prefixo da sigla ("RS", "RS.XX" → RS; demais → DC); programas que responderam mas não foram publicados (ex.: excluídos) também entram no cadastro; sem código válido → código interno `H<ano><nº>` e associação da resposta pelo nome; programa publicado com várias linhas (um por gestor) fica sem gestor efetivo e, pela regra padronizada, pendente. ODS 18 "não avaliado" (17 ODS). |
-| M23 | 04/12/2026 | O resultado publicado na época é guardado ao lado do reprocessado (`resultado_historico`) e comparado nível a nível. A DC 2023 fica incompleta até o export bruto do Cognito daquele ciclo ser localizado (só há a planilha transposta, sem gestor e datas). |
+| M23 | 04/12/2026 | O resultado publicado na época é guardado ao lado do reprocessado (`resultado_historico`) e comparado nível a nível. DC 2023: respostas brutas da aba "Geral" do arquivo de trabalho por área (64 respostas), com a data de envio recuperada das abas por área; as 2 respostas sem data recebem a data mais antiga do ciclo menos um dia (se forem duplicidades, prevalece o envio datado). |
 
 ## Resultados de referência (reprocessamento)
 
 - Agregação a partir dos rótulos **publicados** dos programas × áreas publicadas (2023 + 2024, 19 áreas): 86,1% (padrão); diretoria DC: 73,5%.
-- Reprocessamento completo de 2024 (DC + RS): programas 89,2% (1.167/1.309 células), áreas 72,1%, diretorias 61,8%; RS 2023: programas 85,3%.
+- Reprocessamento completo de 2024 (DC + RS): programas 89,2% (1.167/1.309 células), áreas 72,1%, diretorias 61,8%.
+- Reprocessamento completo de 2023 (DC + RS): 58 incluídos, 16 excluídos, 2 pendentes (concordância baixa), 4 descartes 100% NA; programas 87,9% (867/986), áreas 78,8% (10/10), diretorias 61,8%.
 
 ## Resultados de referência (ciclo 2024)
 
