@@ -199,3 +199,36 @@ def test_processamento_pelo_banco_igual_ao_direto(tmp_path, coleta, resultado):
     a = resultado.rotulos.set_index(["codigo", "ods"])["rotulo"].sort_index()
     b = pelo_banco.rotulos.set_index(["codigo", "ods"])["rotulo"].sort_index()
     assert a.equals(b)
+
+
+# --- Fase 6: reprocessamento histórico (DC + RS 2024) ------------------------------
+
+RS = ARQUIVO.parent / "QuestionarioRS_2023_2024.xlsx"
+AREAS = ARQUIVO.parent / "publicados_areas_2023_2024.csv"
+DIRETORIAS = ARQUIVO.parent / "publicados_diretorias_2023_2024.csv"
+
+
+def test_reprocessamento_2024_concorda_com_o_publicado(tmp_path):
+    if not (RS.exists() and AREAS.exists() and PUBLICADOS.exists()):
+        pytest.skip("arquivos do reprocessamento ausentes")
+    from ods_core.banco.cadastros import criar_organizacao
+    from ods_core.banco.historico import ler_publicado, reprocessar_ano, resumo_comparacao
+    from ods_core.banco.sessao import criar_motor, fabrica_sessoes, migrar
+
+    motor = criar_motor(f"sqlite:///{tmp_path / 'h.db'}")
+    migrar(motor)
+    with fabrica_sessoes(motor)() as s:
+        org = criar_organizacao(s, "Teste")
+        _, comp = reprocessar_ano(
+            s,
+            org,
+            2024,
+            [(str(ARQUIVO), None), (str(RS), 2024)],
+            ler_publicado(PUBLICADOS),
+            ler_publicado(AREAS),
+            ler_publicado(DIRETORIAS),
+        )
+    resumo = resumo_comparacao(comp).set_index("nivel")
+    assert resumo.loc["programa", "entidades_reprocessadas"] == 77
+    assert resumo.loc["programa", "concordancia"] >= 0.88
+    assert resumo.loc["unidade", "concordancia"] >= 0.70

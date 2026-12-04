@@ -74,4 +74,9 @@ def test_migracao_interrompida_se_recupera(tmp_path):
     with motor.connect() as c:
         tabelas = {r[0] for r in c.execute(text("SELECT name FROM sqlite_master"))}
         assert "_alembic_tmp_ciclo" not in tabelas
-        assert c.execute(text("SELECT version_num FROM alembic_version")).scalar() == "0003"
+        from alembic.script import ScriptDirectory
+
+        from ods_core.banco.sessao import configuracao_alembic
+
+        ultima = ScriptDirectory.from_config(configuracao_alembic("sqlite://")).get_current_head()
+        assert c.execute(text("SELECT version_num FROM alembic_version")).scalar() == ultima

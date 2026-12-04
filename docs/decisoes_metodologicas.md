@@ -45,6 +45,18 @@ refletida no código e nos testes.
 | M20 | 04/12/2026 | Visibilidade: o administrador vê o último processamento (prévia); gerência, leitor e gestor veem apenas o **publicado** — o gestor, só os próprios programas. |
 | M21 | 04/12/2026 | Relatório técnico segue a estrutura do Relatório de Execução ODS (coleta, limpeza, concordância, significância, ANACOR e clusterização por unidade, quadro geral por nível), acrescido de orçamento, revisões e anexo de parâmetros; gestores anonimizados por padrão; PDF gerado pelo LibreOffice na imagem Docker. |
 
+## Fase 6 — reprocessamento histórico
+
+| # | Data | Decisão |
+|---|---|---|
+| M22 | 04/12/2026 | Ciclos históricos montados a partir das tabelas publicadas (programas, áreas, diretorias): diretoria → áreas, identificando a diretoria pelo prefixo da sigla ("RS", "RS.GB" → RS; demais → DC); programas que responderam mas não foram publicados (ex.: excluídos) também entram no cadastro; sem código válido → código interno `H<ano><nº>` e associação da resposta pelo nome; programa publicado com várias linhas (um por gestor) fica sem gestor efetivo e, pela regra padronizada, pendente. ODS 18 "não avaliado" (17 ODS). |
+| M23 | 04/12/2026 | O resultado publicado na época é guardado ao lado do reprocessado (`resultado_historico`) e comparado nível a nível. A DC 2023 fica incompleta até o export bruto do Cognito daquele ciclo ser localizado (só há a planilha transposta, sem gestor e datas). |
+
+## Resultados de referência (reprocessamento)
+
+- Agregação a partir dos rótulos **publicados** dos programas × áreas publicadas (2023 + 2024, 19 áreas): 86,1% (padrão); diretoria DC: 73,5%.
+- Reprocessamento completo de 2024 (DC + RS): programas 89,2% (1.167/1.309 células), áreas 72,1%, diretorias 61,8%; RS 2023: programas 85,3%.
+
 ## Resultados de referência (ciclo 2024)
 
 - Inclusão/exclusão: 69 de 69 programas decididos coincidem com a publicação; 14 exclusões por não significância.

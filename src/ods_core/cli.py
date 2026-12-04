@@ -6,6 +6,8 @@ ods banco atualizar                # cria/atualiza as tabelas (ODS_BANCO_URL)
 ods banco backup [PASTA]           # cópia consistente do banco SQLite (padrão: backups/)
 ods referencia importar ORIGEM     # importa a base ODS Brasil (pasta CSV, .xlsx ou "padrao")
 ods admin criar                    # cria um administrador (a senha é digitada, sem eco)
+ods historico reprocessar ANO --respostas ARQ[:ANO] … --programas CSV [--areas CSV]
+                                   [--diretorias CSV] [--comparacao SAIDA.xlsx]
 """
 
 from __future__ import annotations
@@ -59,6 +61,19 @@ def main(argv: list[str] | None = None) -> int:
     p_ref.add_argument("origem", help='pasta CSV, arquivo .xlsx ou "padrao" (base distribuída)')
     p_admin = sub.add_parser("admin", help="administradores")
     p_admin.add_argument("acao", choices=["criar"])
+    p_hist = sub.add_parser("historico", help="reprocessamento de ciclos antigos (§6.10)")
+    p_hist.add_argument("acao", choices=["reprocessar"])
+    p_hist.add_argument("ano", type=int)
+    p_hist.add_argument(
+        "--respostas",
+        nargs="+",
+        required=True,
+        help="export(s) do Cognito; ARQ:ANO filtra pela coluna AnoDeExecução",
+    )
+    p_hist.add_argument("--programas", required=True, help="CSV publicado de programas")
+    p_hist.add_argument("--areas", help="CSV publicado de áreas")
+    p_hist.add_argument("--diretorias", help="CSV publicado de diretorias")
+    p_hist.add_argument("--comparacao", help="grava a comparação detalhada neste .xlsx")
     args = parser.parse_args(argv)
 
     if args.comando == "resumo":
@@ -94,7 +109,50 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.comando == "admin":
         return _criar_admin()
+    if args.comando == "historico":
+        return _reprocessar(args)
     print(f"App ODS {__version__}")
+    return 0
+
+
+def _reprocessar(args) -> int:
+    from ods_core.banco.historico import ler_publicado, reprocessar_ano, resumo_comparacao
+    from ods_core.banco.modelos import Organizacao
+    from ods_core.banco.sessao import criar_motor, fabrica_sessoes, migrar
+
+    respostas = []
+    for item in args.respostas:
+        caminho, _, filtro = (
+            item.rpartition(":") if item.rsplit(":", 1)[-1].isdigit() else (item, "", "")
+        )
+        respostas.append((caminho or item, int(filtro) if filtro else None))
+    ler = lambda c: ler_publicado(c) if c else None  # noqa: E731
+    motor = criar_motor()
+    migrar(motor)
+    with fabrica_sessoes(motor)() as s:
+        org = s.query(Organizacao).order_by(Organizacao.id).first()
+        if org is None:
+            print("Crie a organização primeiro (ods admin criar).")
+            return 1
+        try:
+            proc, comparacao = reprocessar_ano(
+                s,
+                org,
+                args.ano,
+                respostas,
+                ler(args.programas),
+                ler(args.areas),
+                ler(args.diretorias),
+            )
+        except ValueError as e:
+            print(f"Não foi possível reprocessar: {e}")
+            return 1
+        s.commit()
+        print(f"Ciclo {args.ano} reprocessado (processamento nº {proc.id}).")
+        print(resumo_comparacao(comparacao).to_string(index=False))
+        if args.comparacao:
+            comparacao.to_excel(args.comparacao, index=False)
+            print(f"Comparação detalhada: {args.comparacao}")
     return 0
 
 

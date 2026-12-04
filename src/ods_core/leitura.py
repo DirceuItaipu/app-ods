@@ -72,9 +72,17 @@ def converter_orcamento(valor: object) -> float:
         return np.nan
 
 
-def ler_export_cognito(caminho: str | Path) -> Coleta:
-    """Lê o export do Cognito (uma aba, uma linha por envio)."""
+def ler_export_cognito(caminho: str | Path, ano: int | None = None) -> Coleta:
+    """Lê o export do Cognito (uma aba, uma linha por envio).
+
+    ``ano``: quando o formulário tem a coluna ``AnoDeExecução`` (vários ciclos no
+    mesmo arquivo), mantém só as respostas daquele ano.
+    """
     bruto = pd.read_excel(caminho, dtype=object)
+    if ano is not None:
+        if "AnoDeExecução" not in bruto.columns:
+            raise ErroFormato("o arquivo não tem a coluna AnoDeExecução para filtrar por ano")
+        bruto = bruto[pd.to_numeric(bruto["AnoDeExecução"], errors="coerce") == ano]
     colunas = [str(c) for c in bruto.columns]
 
     col_id = next((c for c in colunas if c.endswith("_Id")), None)

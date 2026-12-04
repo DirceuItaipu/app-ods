@@ -415,3 +415,24 @@ class Resolucao(Base):
     ativo: Mapped[bool] = mapped_column(Boolean, default=True)
     usuario_id: Mapped[int | None] = mapped_column(ForeignKey("usuario.id"))
     criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=agora)
+
+
+# --- Resultado publicado na época (reprocessamento histórico, §6.10) ----------
+
+
+class ResultadoHistorico(Base):
+    """Rótulo como foi publicado originalmente (guardado ao lado do reprocessado)."""
+
+    __tablename__ = "resultado_historico"
+    __table_args__ = (UniqueConstraint("ciclo_id", "nivel", "entidade", "ods", "linha"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ciclo_id: Mapped[int] = mapped_column(ForeignKey("ciclo.id"))
+    #: programa | unidade | diretoria
+    nivel: Mapped[str] = mapped_column(String(20))
+    #: Código do programa ou sigla da unidade/diretoria, como publicado.
+    entidade: Mapped[str] = mapped_column(String(500))
+    #: Programas publicados com mais de uma linha (um por gestor) recebem 1, 2…
+    linha: Mapped[int] = mapped_column(Integer, default=1)
+    ods: Mapped[int] = mapped_column(Integer)
+    rotulo: Mapped[str] = mapped_column(String(20))
+    fonte: Mapped[str] = mapped_column(String(200))
