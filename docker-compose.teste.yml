@@ -1,0 +1,23 @@
+# Ambiente de TESTE, separado do app de verdade (banco próprio, porta 8502).
+# Use para o roteiro de testes (docs/roteiro_testes.md) sem mexer no banco real.
+#
+#   Subir:     docker compose -p ods-teste -f docker-compose.teste.yml up -d
+#   Acessar:   http://localhost:8502
+#   Parar:     docker compose -p ods-teste -f docker-compose.teste.yml down
+#   Apagar TUDO do teste (banco de teste incluído):
+#              docker compose -p ods-teste -f docker-compose.teste.yml down -v
+
+services:
+  app:
+    image: app-ods:dev          # a mesma imagem do app real (gerada por `docker compose build`)
+    ports:
+      - "127.0.0.1:8502:8501"
+    environment:
+      ODS_BANCO_URL: sqlite:////app/dados/ods.db
+      ODS_ENDERECO_APP: http://localhost:8502
+    volumes:
+      - dados_teste:/app/dados   # volume SÓ do teste (nome final: ods-teste_dados_teste)
+      - ./backups/teste:/app/backups
+
+volumes:
+  dados_teste:

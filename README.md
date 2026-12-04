@@ -16,6 +16,7 @@ significância, classificação automática, revisão, agregação por nível hi
 |---|---|
 | [Guia de instalação](docs/guia_instalacao.md) | quem vai instalar (Docker, passo a passo, backup) |
 | [Manual do usuário](docs/manual_usuario.md) | administradores, gerência, gestores e leitores |
+| [Roteiro de testes](docs/roteiro_testes.md) | testar o app de ponta a ponta com dados fictícios (ciclo 2025) |
 | [Nota metodológica](docs/nota_metodologica.md) | quem quer entender o método |
 | [Decisões metodológicas](docs/decisoes_metodologicas.md) | registro de cada decisão de implementação |
 | [Guia do desenvolvedor](docs/guia_desenvolvedor.md) | quem vai manter ou contribuir |
