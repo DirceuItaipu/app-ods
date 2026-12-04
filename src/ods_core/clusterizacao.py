@@ -324,6 +324,11 @@ def k_por_inercia(arvore: Arvore, k_min: int, k_max: int) -> int:
     return int(ks[np.argmin(razao)])
 
 
+def _log_seguro(valor: float) -> float:
+    """log com piso: grupos perfeitamente compactos (dispersão 0) não viram −∞."""
+    return float(np.log(max(valor, 1e-12)))
+
+
 def estatistica_gap(
     x, pesos, ks, iter_max: int, referencias: int, gerador: np.random.Generator
 ) -> tuple[np.ndarray, np.ndarray]:
@@ -331,13 +336,15 @@ def estatistica_gap(
     x = np.asarray(x, dtype=float)
     minimo, maximo = x.min(axis=0), x.max(axis=0)
     log_w = np.array(
-        [np.log(soma_quadrados_intra(x, particionar(x, pesos, k, iter_max)[0])) for k in ks]
+        [_log_seguro(soma_quadrados_intra(x, particionar(x, pesos, k, iter_max)[0])) for k in ks]
     )
     ref = np.empty((referencias, len(ks)))
     for b in range(referencias):
         xb = gerador.uniform(minimo, maximo, size=x.shape)
         for j, k in enumerate(ks):
-            ref[b, j] = np.log(soma_quadrados_intra(xb, particionar(xb, pesos, k, iter_max)[0]))
+            ref[b, j] = _log_seguro(
+                soma_quadrados_intra(xb, particionar(xb, pesos, k, iter_max)[0])
+            )
     gap = ref.mean(axis=0) - log_w
     erro = ref.std(axis=0) * np.sqrt(1 + 1 / referencias)
     return gap, erro
