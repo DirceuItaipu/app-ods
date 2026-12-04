@@ -10,8 +10,13 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "AGPL-3.0-or-later"
 authors = [{ name = "Dirceu Machado Jr" }]
-# Bibliotecas do núcleo (pandas, numpy, scipy...) entram na fase 1.
-dependencies = []
+# Bibliotecas do núcleo metodológico
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "openpyxl>=3.1",
+]
 
 [project.optional-dependencies]
 # Interface web
@@ -32,6 +37,10 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+python_functions = ["test_*"]
+markers = [
+    "dados_reais: usa dados_privados/ (só roda no computador do mantenedor)",
+]
 
 [tool.ruff]
 line-length = 100
