@@ -45,7 +45,7 @@ def s(tmp_path):
 def test_diretoria_pelo_prefixo_da_sigla():
     assert _diretoria_da_area("RS") == "RS"
     assert _diretoria_da_area("RS.GB") == "RS"
-    assert _diretoria_da_area("MARR.CD") == "DC"
+    assert _diretoria_da_area("AREA9.CD") == "DC"
 
 
 def test_reprocessamento_guarda_publicado_e_compara(s):
