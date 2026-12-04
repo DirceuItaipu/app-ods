@@ -1,0 +1,334 @@
+codigo,meta,tipo,nome,status
+1.1.1,1.1,global,"Proporção da população vivendo abaixo da linha de pobreza internacional, por sexo, idade, condição perante o trabalho e localização geográfica (urbano/rural)",Produzido
+P1.1.1,1.1,nacional,"Porcentagem da população que vive abaixo da linha de pobreza extrema regional, desagregado por sexo, idade, condição de atividade, localização geográfica (urbana ou rural) e etnia",Produzido
+1.2.1,1.2,global,"Proporção da população vivendo abaixo da linha de pobreza nacional, por sexo, idade, condição perante o trabalho e localização geográfica (urbano/rural).",Produzido
+1.2.2,1.2,global,"Proporção de homens, mulheres e crianças de todas as idades vivendo na pobreza em todas as dimensões de acordo com as definições nacionais",Produzido
+1.3.1,1.3,global,"Proporção da população abrangida por regimes de proteção social, por sexo e para os seguintes grupos populacionais: crianças, população desempregada, população idosa, população com deficiência, mulheres grávidas, crianças recém-nascidas, pessoas que sofreram acidentes de trabalho, população em risco de pobreza e outros grupos populacionais vulneráveis",Em análise/construção
+1.4.1,1.4,global,Proporção da população que vive em domicílios com acesso a serviços básicos,Produzido
+1.4.2,1.4,global,"Proporção da população adulta total com direitos de posse da terra garantidos, com documentação legalmente reconhecida e que percebe os seus direitos à terra como seguros, por sexo e por tipo de posse",Sem dados
+1.5.1,1.5,global,"Número de mortes, pessoas desaparecidas e pessoas diretamente afetadas atribuído a desastres por 100 mil habitantes",Produzido
+1.5.2,1.5,global,Perdas econômicas diretas atribuídas a desastres em relação ao Produto Interno Bruto (PIB) global,Produzido
+1.5.3,1.5,global,Número de países que adotaram e implementaram estratégias nacionais de redução de risco de desastres em linha com o Quadro de Sendai para a Redução de Risco de Desastres 2015-2030,Produzido
+1.5.4,1.5,global,Proporção de governos locais que adotam e implementam estratégias locais de redução de risco de desastres em linha com as estratégias nacionais de redução de risco de desastres,Produzido
+1.a.1,1.a,global,"Subsídios totais de assistência oficial ao desenvolvimento, de todos os doadores que se concentram na redução da pobreza, como uma parte da renda nacional bruta do país destinatário",Em análise/construção
+1.a.2,1.a,global,"Proporção do total das despesas públicas com serviços essenciais (educação, saúde e proteção social)",Em análise/construção
+1.b.1,1.b,global,Gastos sociais públicos em favor dos pobres,Em análise/construção
+2.1.1,2.1,global,Prevalência de subalimentação,Produzido
+2.1.2,2.1,global,"Prevalência de insegurança alimentar moderada ou grave, baseada em escala de insegurança alimentar",Produzido
+2.2.1,2.2,global,Prevalência de atrasos no crescimento nas crianças com menos de 5 anos de idade,Produzido
+2.2.2,2.2,global,"Prevalência de malnutrição nas crianças com menos de 5 anos de idade, por tipo de malnutrição (baixo peso e excesso de peso)",Produzido
+2.2.3,2.2,global,"Prevalência de anemia em mulheres de 15 a 49 anos, segundo estado de gravidez",Sem dados
+2.2.4,2.2,global,"Prevalência do limiar mínimo de diversidade alimentar, por grupo populacional (crianças de 6 a 23,9 meses e mulheres não grávidas de 15 a 49 anos)",Em análise/construção
+2.3.1,2.3,global,Volume de produção por unidade de trabalho por dimensão da empresa agrícola/pastoril/florestal,Produzido
+2.3.2,2.3,global,"Renda média dos pequenos produtores de alimentos, por sexo e condição de indígena",Produzido
+2.4.1,2.4,global,Proporção da área agrícola sob agricultura produtiva e sustentável,Sem dados
+2.4.1P,2.4,global,"Progresso em direção à agricultura produtiva e sustentável, pontuação da situação atual e da tendência",Produzido
+2.5.1a,2.5,global,Número de recursos genéticos de plantas para alimentação e agricultura armazenados em instalações de conservação de médio ou longo prazo,Produzido
+2.5.1b,2.5,global,Número de recursos genéticos animais para alimentação e agricultura armazenados em instalações de conservação de médio ou longo prazo,Produzido
+2.5.2,2.5,global,Proporção de raças locais e transfronteiriças classificadas como em risco de extinção,Produzido
+2.a.1,2.a,global,Índice de orientação agrícola para a despesa pública,Produzido
+2.a.2,2.a,global,Total de fluxos oficiais (ajuda pública ao desenvolvimento e outros fluxos oficiais) para o setor agrícola,Produzido
+2.b.1,2.b,global,Subsídios às exportações agrícolas,Produzido
+2.c.1,2.c,global,Indicador de anomalias dos preços de alimentação,Produzido
+3.1.1,3.1,global,Razão de mortalidade materna,Produzido
+3.1.2,3.1,global,Proporção de nascimentos assistidos por pessoal de saúde qualificado,Produzido
+3.2.1,3.2,global,Taxa de mortalidade em menores de 5 anos,Produzido
+3.2.2,3.2,global,Taxa de mortalidade neonatal,Produzido
+3.3.1,3.3,global,"Número de novas infecções por HIV por 1 000 habitantes, por sexo, idade e populações específicas",Em análise/construção
+3.3.2,3.3,global,Taxa de incidência de tuberculose por 100.000 habitantes,Produzido
+3.3.3,3.3,global,Taxa de incidência da malária por 1 000 habitantes,Produzido
+3.3.4,3.3,global,Taxa de incidência da hepatite B por 100 mil habitantes,Produzido
+3.3.5,3.3,global,Número de pessoas que necessitam de intervenções contra doenças tropicais negligenciadas (DTN),Produzido
+3.4.1,3.4,global,"Taxa de mortalidade por doenças do aparelho circulatório, tumores malignos, diabetes mellitus e doenças crônicas respiratórias",Produzido
+3.4.2,3.4,global,Taxa de mortalidade por suicídio,Produzido
+3.5.1,3.5,global,"Cobertura das intervenções (farmacológicas, psicossociais, de reabilitação e de pós-tratamento) para o tratamento do abuso de substâncias",Sem dados
+3.5.2,3.5,global,Consumo de álcool em litros de álcool puro per capita (com 15 anos ou mais) por ano,Produzido
+3.6.1,3.6,global,Taxa de mortalidade por acidentes de trânsito,Produzido
+3.7.1,3.7,global,Proporção de mulheres em idade reprodutiva (15 a 49 anos) que utilizam métodos modernos de planejamento familiar,Em análise/construção
+3.7.2,3.7,global,Número de nascidos vivos de mães adolescentes (grupos etários 10-14 e 15-19) por 1 000 mulheres destes grupos etários,Produzido
+3.8.1,3.8,global,Cobertura de serviços essenciais de saúde,Em análise/construção
+3.8.2,3.8,global,Proporção de pessoas em famílias com grandes gastos em saúde em relação ao total de despesas familiares,Produzido
+3.9.1,3.9,global,Taxa de mortalidade por poluição ambiental (externa e doméstica) do ar,Produzido
+3.9.2,3.9,global,"Taxa de mortalidade atribuída a fontes de água inseguras, saneamento inseguro e falta de higiene",Produzido
+3.9.3,3.9,global,Taxa de mortalidade atribuída a intoxicação não intencional,Produzido
+3.a.1,3.a,global,Prevalência do consumo atual de tabaco na população de 15 anos ou mais,Produzido
+3.b.1,3.b,global,Taxa de cobertura vacinal da população em relação às vacinas incluídas no Programa Nacional de Vacinação,Em análise/construção
+3.b.1a,3.b,global,"Proporção da população-alvo que recebeu 3 doses da vacina contra difteria, tétano e coqueluche (DTP3)",Em análise/construção
+3.b.1b,3.b,global,Proporção da população-alvo que recebeu a segunda dose da vacina contendo sarampo (MCV2),Em análise/construção
+3.b.1c,3.b,global,Proporção da população-alvo que recebeu a 3ª dose da vacina pneumocócica conjugada (PCV3),Em análise/construção
+3.b.1d,3.b,global,Proporção da população-alvo que recebeu a dose final da vacina contra o papilomavírus humano (HPV),Em análise/construção
+3.b.2,3.b,global,Ajuda oficial ao desenvolvimento total líquida para a investigação médica e para os setores básicos de saúde,Em análise/construção
+3.b.3,3.b,global,Índice de Acesso a Produtos de Saúde,Em análise/construção
+3.c.1,3.c,global,Número de profissionais de saúde por habitante,Em análise/construção
+3.d.1,3.d,global,Capacidade para o Regulamento Sanitário Internacional (RSI) e preparação para emergências de saúde,Em análise/construção
+3.d.2,3.d,global,"Porcentagem de infecções da corrente sanguínea, devido a organismos resistentes a antimicrobianos selecionados",Em análise/construção
+4.1.1,4.1,global,"Proporção de crianças e jovens: (a) nos segundo e terceiro anos do ensino fundamental; (b) no final dos anos iniciais do ensino fundamental; e c) no final dos anos finais do ensino fundamental, que atingiram um nível mínimo de proficiência em (i) leitura e (ii) matemática, por sexo",Em análise/construção
+4.1.2,4.1,global,Taxa de conclusão do ensino fundamental e ensino médio,Produzido
+4.2.1,4.2,global,"Proporção de crianças com idade entre 24-59 meses que estão com desenvolvimento adequado da saúde, aprendizagem e bem-estar psicossocial, por sexo",Sem dados
+4.2.2,4.2,global,"Taxa de participação no ensino organizado (um ano antes da idade oficial de ingresso no ensino fundamental), por sexo",Produzido
+4.3.1,4.3,global,"Taxa de participação de jovens e adultos na educação formal e não formal, nos últimos 12 meses, por sexo",Sem dados
+4.4.1,4.4,global,"Proporção de jovens e adultos com habilidades em tecnologias de informação e comunicação (TIC), por tipo de habilidade",Sem dados
+4.5.1,4.5,global,"Índices de paridade (mulher/homem, rural/urbano, 1º/5º quintis de renda e outros como população com deficiência, populações indígenas e populações afetadas por conflitos, à medida que os dados estejam disponíveis) para todos os indicadores nesta lista que possam ser desagregados",Produzido
+4.6.1,4.6,global,Taxa de Alfabetização de Jovens/Adultos,Produzido
+4.7.1,4.7,global,Grau em que a (i) a educação para a cidadania global e (ii) a educação para o desenvolvimento sustentável são integradas nas (a) políticas nacionais de educação; (b) currículos escolares; (c) formação de professores; e (d) avaliação de estudantes,Em análise/construção
+4.a.1,4.a,global,Proporção de escolas com acesso a: (a) eletricidade; (b) internet para fins pedagógicos; (c) computadores para fins pedagógicos; (d) infraestrutura e materiais adaptados para alunos com deficiência; (e) água potável; (f) instalações sanitárias separadas por sexo; e (g) instalações básicas para lavagem das mãos (de acordo com as definições dos indicadores WASH),Produzido
+4.b.1,4.b,global,Volume dos fluxos de ajuda oficial ao desenvolvimento para bolsas de estudo por área e tipo de estudo,Não se aplica ao Brasil
+4.c.1,4.c,global,"Proporção de professores que receberam a qualificação mínima exigida, por nível de ensino",Produzido
+5.1.1,5.1,global,"Existência ou não de arcabouço legal em vigor para promover, reforçar e monitorar a igualdade e a não-discriminação com base no sexo",Em análise/construção
+5.2.1,5.2,global,"Proporção de mulheres e meninas de 15 anos de idade ou mais que sofreram violência física, sexual ou psicológica, por parte de um parceiro íntimo atual ou anterior, nos últimos 12 meses, por forma de violência e por idade",Em análise/construção
+5.2.2,5.2,global,"Proporção de mulheres e meninas de 15 anos ou mais que sofreram violência sexual por outras pessoas não parceiras íntimas, nos últimos 12 meses, por idade e local de ocorrência",Em análise/construção
+5.3.1,5.3,global,Proporção de mulheres com idade de 20 a 24 anos que casaram ou viveram em união de fato antes dos 15 anos e antes dos 18 anos de idade,Sem dados
+5.3.2,5.3,global,"Proporção de meninas e mulheres com idade entre 15 e 49 anos que foram submetidas a mutilação genital feminina, por grupo etário",Não se aplica ao Brasil
+5.4.1,5.4,global,"Proporção de tempo gasto em trabalho doméstico não remunerado e cuidados, por sexo, idade e localização",Produzido
+5.5.1,5.5,global,Proporção de assentos ocupados por mulheres em (a) parlamentos nacionais e (b) governos locais,Produzido
+5.5.2,5.5,global,Proporção de mulheres em posições gerenciais,Produzido
+5.6.1,5.6,global,"Proporção de mulheres com idade entre 15 e 49 anos que tomam decisões informadas sobre suas relações sexuais, uso de contraceptivos e cuidados com saúde reprodutiva",Em análise/construção
+5.6.2,5.6,global,"Número de países com legislação e regulamentação que garantam o acesso pleno e igualitário de mulheres e homens, com 15 anos ou mais de idade, aos cuidados, informação e educação em saúde sexual e reprodutiva",Sem dados
+5.a.1,5.a,global,"(a) Proporção da população agrícola total com propriedade ou direitos assegurados sobre terras agrícolas, por sexo; e (b) proporção de mulheres entre proprietários e detentores de direitos sobre terras agrícolas, por tipo de posse",Sem dados
+5.a.2,5.a,global,Proporção de países onde as estruturas legais (incluindo o direito consuetudinário) garantem às mulheres direitos iguais à propriedade e / ou controle da terra,Sem dados
+5.b.1,5.b,global,"Proporção de pessoas que possuem telefone celular móvel, por sexo",Produzido
+5.c.1,5.c,global,Proporção de países com sistemas para monitorar e fazer alocações públicas para a igualdade de gênero e o empoderamento das mulheres,Em análise/construção
+6.1.1,6.1,global,Proporção da população que utiliza serviços de água potável gerenciados de forma segura,Produzido
+6.2.1,6.2,global,Proporção da população que utiliza (a) serviços de saneamento gerenciados de forma segura e (b) instalações para lavagem das mãos com água e sabão,Produzido
+6.3.1,6.3,global,Proporção do fluxo de águas residuais doméstica e industrial tratadas de forma segura,Produzido
+6.3.2,6.3,global,Proporção de corpos hídricos com boa qualidade ambiental,Produzido
+6.4.1,6.4,global,Alteração da eficiência no uso da água ao longo do tempo,Produzido
+6.4.2,6.4,global,Nível de stress hídrico: proporção das retiradas de água doce em relação ao total dos recursos de água doce disponíveis,Produzido
+6.5.1,6.5,global,Grau de implementação da gestão integrada de recursos hídricos (0-100),Produzido
+6.5.2,6.5,global,Proporção das áreas de bacias hidrográficas transfronteiriças abrangidas por um acordo operacional para cooperação hídrica,Produzido
+6.6.1,6.6,global,Alteração na extensão dos ecossistemas relacionados a água ao longo do tempo,Produzido
+6.a.1,6.a,global,"Montante de ajuda oficial ao desenvolvimento na área da água e saneamento, inserida num plano governamental de despesa",Produzido
+6.b.1,6.b,global,Participação das comunidades locais na gestão de água e saneamento,Produzido
+7.1.1,7.1,global,Percentagem da população com acesso à eletricidade,Produzido
+7.1.2,7.1,global,Percentagem da população com acesso primário a combustíveis e tecnologias limpos,Produzido
+7.2.1,7.2,global,Participação das energias renováveis na Oferta Interna de Energia (OIE),Produzido
+7.3.1,7.3,global,Intensidade energética medida em termos de energia primária e de PIB,Produzido
+7.a.1,7.a,global,"Fluxos financeiros internacionais para países em desenvolvimento para apoio à pesquisa e desenvolvimento de energias limpas e à produção de energia renovável, incluindo sistemas híbridos",Sem dados
+7.b.1,7.b,global,Capacidade instalada de geração de energia renovável nos países em desenvolvimento (em watts per capita),Produzido
+8.1.1,8.1,global,Taxa de crescimento real do PIB per capita,Produzido
+8.2.1,8.2,global,Taxa de variação anual do PIB real por pessoa ocupada,Produzido
+8.3.1,8.3,global,"Taxa de informalidade das pessoas de 15 anos ou mais de idade ocupadas na semana de referência, por sexo, setor de atividade do trabalho principal e existência de deficiência",Produzido
+8.4.1,8.4,global,"Pegada material, pegada material per capita e pegada material em percentagem do PIB",Sem dados
+8.4.2,8.4,global,"Consumo interno de materiais, consumo interno de materiais per capita e consumo interno de materiais por unidade do PIB",Produzido
+8.5.1,8.5,global,"Rendimento médio por hora real das pessoas de 15 anos ou mais de idade ocupadas na semana de referência com rendimento de trabalho, habitualmente recebido em todos os trabalhos, por sexo, grupo de idade, grupamento ocupacional do trabalho principal e existência de deficiência",Produzido
+8.5.2,8.5,global,"Taxa de desocupação, por sexo, grupo de idade e existência de deficiência",Produzido
+8.6.1,8.6,global,"Percentual de pessoas de 15 a 24 anos não ocupadas, não estudantes e que não estão em treinamento para um trabalho",Produzido
+8.7.1,8.7,global,"Proporção e número de crianças de 5-17 anos envolvidos no trabalho infantil, por sexo e idade",Produzido
+8.8.1,8.8,global,"Taxas de frequência de lesões ocupacionais fatais e não fatais, por sexo e situação de migração",Em análise/construção
+8.8.2,8.8,global,"Nível de conformidade nacional dos direitos trabalhistas (liberdade de associação e negociação coletiva) com base em fontes textuais da Organização Internacional do Trabalho (OIT) e legislação nacional, por sexo e situação de migração",Em análise/construção
+8.9.1,8.9,global,Turismo em percentagem do PIB e taxa de variação,Sem dados
+8.9.2,8.9,global,Pessoas empregadas no setor do turismo,Sem dados
+8.10.1,8.10,global,(a) Número de agências bancárias por 100 000 adultos e (b) número de postos de multibanco (ATM) por 100 000 adultos,Produzido
+8.10.2,8.10,global,Proporção de adultos (15 ou mais anos) com uma conta num banco ou em outra instituição financeira ou com um serviço móvel de dinheiro,Produzido
+8.a.1,8.a,global,Compromissos e desembolsos no âmbito da Iniciativa de Ajuda ao Comércio,Em análise/construção
+8.b.1,8.b,global,"Existência de uma estratégia nacional desenvolvida e operacionalizada para o emprego dos jovens, como estratégia distinta ou como parte de uma estratégia nacional para o emprego",Em análise/construção
+9.1.1,9.1,global,Proporção de população residente em áreas rurais que vive num raio de 2 km de acesso a uma estrada transitável em todas as estações do ano,Sem dados
+9.1.2,9.1,global,Passageiros e cargas transportados por modalidade de transporte,Produzido
+9.2.1,9.2,global,Valor adicionado da indústria em proporção do PIB e per capita,Produzido
+9.2.2,9.2,global,Emprego na indústria em proporção do emprego total,Produzido
+9.3.1,9.3,global,"Proporção do valor adicionado das empresas de ""pequena escala"" no total do valor adicionado da indústria, com base em (a) classificações internacionais e (b) classificações nacionais",Produzido
+9.3.2,9.3,global,Proporção de microempresas com empréstimos contraídos ou linhas de crédito,Produzido
+9.4.1,9.4,global,Emissão de CO2 pelo PIB,Produzido
+9.5.1,9.5,global,Dispêndio em P&D em proporção do PIB,Produzido
+9.5.2,9.5,global,Pesquisadores (em equivalência de tempo integral) por milhão de habitantes,Produzido
+9.a.1,9.a,global,Total de apoio internacional oficial (ajuda oficial ao desenvolvimento e outros fluxos oficiais) à infraestrutura,Produzido
+9.b.1,9.b,global,Proporção do valor adicionado nas indústrias de média e alta intensidade tecnológica no valor adicionado total,Produzido
+9.c.1,9.c,global,"Proporção da população coberta por rede móvel, por tipo de tecnologia",Produzido
+10.1.1,10.1,global,Taxa de crescimento das despesas domiciliares ou rendimento per capita entre os 40% com os menores rendimentos da população e a população total,Produzido
+10.2.1,10.2,global,"Proporção da pessoas vivendo abaixo de 50% da mediana da renda, por sexo, idade e pessoas com deficiência",Produzido
+10.3.1,10.3,global,Proporção da população que reportou ter-se sentido pessoalmente discriminada ou assediada nos últimos 12 meses por motivos de discriminação proibidos no âmbito da legislação internacional dos direitos humanos,Sem dados
+10.4.1,10.4,global,"Proporção das remunerações no PIB, incluindo salários e as transferências de proteção social",Produzido
+10.4.2,10.4,global,Impacto redistributivo da política fiscal,Em análise/construção
+10.5.1,10.5,global,Indicadores de Solidez Financeira,Produzido
+10.5.1a,10.5,global,Índice de Patrimônio de Referência Nível I sobre Ativos Totais Ajustados (B1B2),Produzido
+10.5.1b,10.5,global,Índice de Patrimônio de Referência Nível I,Produzido
+10.5.1c,10.5,global,Índice de Inadimplência líquida de provisões sobre capital,Produzido
+10.5.1d,10.5,global,Índice de Inadimplência da carteira de crédito,Produzido
+10.5.1e,10.5,global,Retorno sobre ativos (B1B2),Produzido
+10.5.1f,10.5,global,Ativos líquidos sobre passivos de curto prazo,Produzido
+10.5.1g,10.5,global,Posição aberta líquida em moeda estrangeira sobre capital,Produzido
+10.6.1,10.6,global,Proporção de membros e direito de voto dos países em desenvolvimento em organizações internacionais,Sem dados
+10.7.1,10.7,global,Custo de recrutamento suportado pelo empregado em proporção do rendimento mensal auferido no país de destino,Sem dados
+10.7.2,10.7,global,"Número de países com políticas migratórias que facilitam a mobilidade das pessoas de forma ordenada, segura, regular e responsável",Sem dados
+10.7.3,10.7,global,Número de pessoas que morreram ou desapareceram no processo de migração internacional,Sem dados
+10.7.4,10.7,global,"Proporção da população de refugiados, por país de origem",Produzido
+10.a.1,10.a,global,Proporção de linhas tarifárias com tarifa zero aplicadas às importações provenientes dos países menos desenvolvidos e dos países em desenvolvimento,Em análise/construção
+10.b.1,10.b,global,"Total de fluxos de recursos para o desenvolvimento, por beneficiário e país doador, e tipo de fluxo (ex. ajuda pública ao desenvolvimento, investimento direto estrangeiro e outros fluxos)",Em análise/construção
+10.c.1,10.c,global,Custos das remessas em proporção do valor remetido,Em análise/construção
+11.1.1,11.1,global,"Proporção de população urbana vivendo em assentamentos precários, assentamentos informais ou domicílios inadequados",Produzido
+11.2.1,11.2,global,"Proporção de população que tem acesso adequado a transporte público, por sexo, idade e pessoas com deficiência",Produzido
+11.3.1,11.3,global,Razão da taxa de consumo do solo pela taxa de crescimento da população,Sem dados
+11.3.2,11.3,global,Proporção de cidades com uma estrutura de participação direta da sociedade civil no planejamento e gestão urbana que opera de forma regular e democrática,Produzido
+11.4.1,11.4,global,"Total da despesa (pública e privada) per capita gasta na preservação, proteção e conservação de todo o patrimônio cultural e natural, por tipo de patrimônio (cultural, natural, misto e por designação do Centro do Patrimônio Mundial), nível de governo (nacional, regional e local), tipo de despesa (despesas correntes/de investimento) e tipo de financiamento privado (doações em espécie, setor privado sem fins lucrativos e patrocínios)",Produzido
+11.5.1,11.5,global,"Número de mortes, pessoas desaparecidas e pessoas diretamente afetadas atribuído a desastres por 100 mil habitantes",Produzido
+11.5.2,11.5,global,"Perdas econômicas diretas em relação ao PIB, incluindo danos causados por desastres em infraestruturas críticas e na interrupção de serviços básicos",Produzido
+11.6.1,11.6,global,"Proporção de resíduos sólidos urbanos coletados e gerenciados em instalações controladas pelo total de resíduos urbanos gerados, por cidades",Produzido
+11.6.2,11.6,global,"Nível médio anual de partículas inaláveis (ex: com diâmetro inferior a 2,5 µm e 10 µm) nas cidades (população ponderada)",Produzido
+11.7.1,11.7,global,"Proporção da área construída cidades que é espaço público aberto para uso de todos, por sexo, idade e pessoas com deficiência",Sem dados
+11.7.2,11.7,global,"Proporção da população vítima de assédio físico ou sexual, por sexo, grupo etário, pessoas com deficiência e local da ocorrência, nos últimos 12 meses",Sem dados
+11.a.1,11.a,global,Número de países que possuem políticas urbanas nacionais ou planos de desenvolvimento regional que (a) respondem à dinâmica populacional; (b) garantem um desenvolvimento territorial equilibrado; e (c) possuem responsabilidade fiscal,Produzido
+11.b.1,11.b,global,Número de países que adotam e implementam estratégias nacionais de redução de risco de desastres em linha com o Marco de Sendai para a Redução de Risco de Desastres 2015-2030,Produzido
+11.b.2,11.b,global,Proporção de governos locais que adotam e implementam estratégias locais de redução de risco de desastres em linha com as estratégias nacionais de redução de risco de desastres,Produzido
+11.c.1,11.c,global,"Assistência oficial total ao desenvolvimento e outros fluxos oficiais para infraestrutura urbana ou projetos de infraestrutura urbana, por setor",Em análise/construção
+12.1.1,12.1,global,Número de países que incorporam o consumo e a produção sustentáveis em planos de ação nacionais ou como uma prioridade ou uma meta nas políticas nacionais,Produzido
+12.2.1,12.2,global,"Pegada material, pegada material per capita e pegada material em percentagem do PIB",Sem dados
+12.2.2,12.2,global,"Consumo interno de materiais, consumo interno de materiais per capita e consumo interno de materiais por unidade do PIB",Produzido
+12.3.1,12.3,global,(a) Índice de perdas alimentares e (b) Índice de desperdício alimentar,Sem dados
+12.4.1,12.4,global,"Número de Partes em acordos multilaterais internacionais sobre resíduos perigosos e outros produtos químicos, no domínio do ambiente, que cumpram os seus compromissos e obrigações na transmissão de informações, conforme exigido por cada acordo relevante",Produzido
+12.4.2,12.4,global,"Quantidade de resíduos perigosos gerados per capita e proporção de resíduos perigosos tratados, por tipo de tratamento",Sem dados
+12.5.1,12.5,global,Taxa de reciclagem nacional por toneladas de material reciclado,Produzido
+12.6.1,12.6,global,Número de empresas que publicam relatórios de sustentabilidade,Produzido
+12.7.1,12.7,global,Grau de implementação de políticas e planos de ação para compras públicas sustentáveis,Em análise/construção
+12.8.1,12.8,global,Grau em que a (i) a educação para a cidadania global e (ii) a educação para o desenvolvimento sustentável são integradas nas (a) políticas nacionais de educação; (b) currículos escolares; (c) formação de professores; e (d) avaliação de estudantes,Sem dados
+12.a.1,12.a,global,Capacidade instalada de geração de energia renovável nos países em desenvolvimento (em watts per capita),Produzido
+12.b.1,12.b,global,Aplicação de instrumentos contábeis padronizados para monitorar os aspectos econômicos e ambientais da sustentabilidade do turismo,Sem dados
+12.c.1,12.c,global,Montante de subsídios aos combustíveis fósseis por unidade do PIB (produção e consumo),Sem dados
+13.1.1,13.1,global,"Número de mortes, pessoas desaparecidas e pessoas diretamente afetadas atribuído a desastres por 100 mil habitantes",Produzido
+13.1.2,13.1,global,Número de países que adotam e implementam estratégias nacionais de redução de risco de desastres em linha com o Quadro de Sendai para a Redução de Risco de Desastres 2015-2030,Produzido
+13.1.3,13.1,global,Proporção de governos locais que adotam e implementam estratégias locais de redução de risco de desastres em linha com as estratégias nacionais de redução de risco de desastres,Produzido
+13.2.1,13.2,global,"Número de países com Contribuições Nacionalmente Determinadas, estratégias de longo prazo, planos nacionais de adaptação, estratégias como reportadas nas comunicações nacionais e de adaptação",Produzido
+13.2.2,13.2,global,Emissões totais de gases de efeito estufa por ano,Produzido
+13.3.1,13.3,global,Grau em que a (i) a educação para a cidadania global e (ii) a educação para o desenvolvimento sustentável são integradas nas (a) políticas nacionais de educação; (b) currículos escolares; (c) formação de professores; e (d) avaliação de estudantes,Sem dados
+13.a.1,13.a,global,Quantidades fornecidas e mobilizadas em dólares dos Estados Unidos por ano em relação à meta continuada de mobilização coletiva existente do compromisso de US$100 bilhões até 2025,Não se aplica ao Brasil
+13.b.1,13.b,global,"Número de países menos desenvolvidos e pequenos Estados insulares em desenvolvimento com Contribuições Nacionalmente Determinadas, estratégias de longo prazo, planos nacionais de adaptação, estratégias como reportadas nas comunicações nacionais e de adaptação",Não se aplica ao Brasil
+14.1.1,14.1,global,a) Índice de eutrofização costeira; e (b) densidade de detritos plásticos,Sem dados
+14.2.1,14.2,global,Número de países que utilizam abordagens baseadas em ecossistemas para gerenciar áreas marinhas,Sem dados
+14.3.1,14.3,global,Acidez média marinha (pH) medida num conjunto representativo de estações de coleta,Sem dados
+14.4.1,14.4,global,Proporção da população de peixes (fish stocks) dentro de níveis biologicamente sustentáveis,Sem dados
+14.5.1,14.5,global,Cobertura de áreas marinhas protegidas em relação às áreas marinhas,Produzido
+14.6.1,14.6,global,"Progresso dos países, relativamente ao grau de implementação dos instrumentos internacionais visando o combate da pesca ilegal, não registrada (declarada) e não regulamentada (IUU fishing)",Produzido
+14.7.1,14.7,global,"Pesca sustentável como uma proporção do Produto Interno Bruto (PIB) de pequenos Estados insulares em desenvolvimento, (Small Islands Developing States), de países menos desenvolvidos e todos os países",Sem dados
+14.a.1,14.a,global,Proporção do total do orçamento de pesquisas alocado para pesquisas na área da tecnologia marinha,Em análise/construção
+14.b.1,14.b,global,Progresso dos países relativamente ao grau de aplicação de uma estrutura (enquadramento) legal/ regulamentar/político e institucional que reconheça e proteja os direitos de acesso dos pescadores de pequena escala,Produzido
+14.c.1,14.c,global,"Número de países com progressos na ratificação, aceitação e implementação, através de quadros legais, políticos e institucionais, de instrumentos relacionados com o oceano que implementam o direito internacional, tal como refletido na Convenção das Nações Unidas sobre o Direito do Mar, para a conservação e uso sustentável dos oceanos e seus recursos",Em análise/construção
+15.1.1,15.1,global,Área florestal como proporção da área total do território,Produzido
+15.1.2,15.1,global,"Proporção de sítios importantes para a biodiversidade terrestre e de água doce cobertos por áreas protegidas, por tipo de ecossistema",Produzido
+C15.1.c,15.1,global,Cobertura das áreas terrestres protegidas em relação à área terrestre total,Produzido
+15.2.1,15.2,global,Progressos na gestão florestal sustentável,Produzido
+15.3.1,15.3,global,Proporção do território com terras degradadas,Produzido
+15.4.1,15.4,global,Cobertura de áreas protegidas de sitios importantes para a biodiversidade das montanhas,Produzido
+15.4.2,15.4,global,(a) Índice de cobertura vegetal nas regiões de montanha; e (b) Proporção de terras degradadas nas regiões de montanha,Produzido
+15.5.1,15.5,global,Índice das listas vermelhas,Produzido
+15.6.1,15.6,global,"Número de países que adotaram quadros legislativos, administrativos e políticos para assegurar a partilha justa e equitativa de benefícios",Produzido
+15.7.1,15.7,global,Proporção da vida silvestre comercializada que foi objeto de caça furtiva ou de tráfico ilícito,Sem dados
+15.8.1,15.8,global,Proporção de países que adotam legislação nacional relevante e recursos adequados para a prevenção ou o controle de espécies exóticas invasoras,Produzido
+15.9.1,15.9,global,"(a) Número de países que estabeleceram metas nacionais em conformidade com a Meta 2 de Aichi do Plano Estratégico para a Biodiversidade 2011–2020 ou metas similares em suas estratégias e planos de ação nacionais para a biodiversidade e o progresso relatado no alcance dessas metas; e (b) integração da biodiversidade nas contas nacionais e sistemas de relatoria, definidos como implementação do Sistema de Contas Econômicas Ambientais",Produzido
+15.a.1,15.a,global,(a) Assistência oficial ao desenvolvimento em conservação e uso sustentável da biodiversidade; e (b) Receita gerada e financiamento mobilizado a partir de instrumentos econômicos relevantes para a biodiversidade,Produzido
+15.b.1,15.b,global,(a) Assistência Oficial ao Desenvolvimento em conservação e uso sustentável da biodiversidade; e (b) Receita gerada e financiamento mobilizado a partir de instrumentos econômicos relevantes para a biodiversidade,Produzido
+15.c.1,15.c,global,Proporção da vida silvestre comercializada que foi objeto de caça furtiva ou de tráfico ilícito,Sem dados
+16.1.1,16.1,global,"Número de vítimas de homicídio intencional, por 100 000 habitantes, por sexo e idade",Produzido
+16.1.2,16.1,global,"Óbitos relacionados com conflitos por 100 000 habitantes, por sexo, idade e causa",Não se aplica ao Brasil
+16.1.3,16.1,global,"Proporção da população sujeita a violência física, psicológica ou sexual nos últimos 12 meses",Produzido
+16.1.4,16.1,global,Proporção da população que se sente segura quando caminha sozinha na área onde vive,Produzido
+16.2.1,16.2,global,Proporção de crianças com idade entre 1 e 17 anos que sofreram qualquer punição física e/ou e/ou agressão psicológica por parte de cuidadores no último mês,Sem dados
+16.2.2,16.2,global,"Número de vítimas de tráfico de pessoas por 100 000 habitantes, por sexo, idade e forma de exploração",Sem dados
+16.2.3,16.2,global,Proporção de mulheres e homens jovens com idade entre 18 e 29 anos que foram vítimas de violência sexual até a idade de 18 anos,Em análise/construção
+16.3.1,16.3,global,Proporção de vítimas de violência nos últimos 12 meses que reportaram às autoridades competentes ou a outros organismos de resolução de conflitos oficialmente reconhecidos,Produzido
+16.3.2,16.3,global,Proporção de presos sem sentença em relação à população prisional em geral,Produzido
+16.3.3,16.3,global,"Proporção da população que teve alguma disputa nos últimos dois anos, e que acessou um mecanismo formal ou informal de resolução de disputas, por tipo de mecanismo",Sem dados
+16.4.1,16.4,global,Valor total de entradas e saídas de fluxos financeiros ilícitos (em dólares americanos correntes),Sem dados
+16.4.2,16.4,global,"Proporção de armas apreendidas, encontradas ou entregues, cuja origem ou contexto ilícito tenha sido detectado ou estabelecido por uma autoridade competente, em linha com instrumentos internacionais",Sem dados
+16.5.1,16.5,global,"Proporção de pessoas que tiveram pelo menos um contato com um funcionário público e que pagaram um suborno ou a quem foi pedido um suborno por funcionários públicos, nos últimos 12 meses",Sem dados
+16.5.2,16.5,global,"Proporção de empresas que tiveram pelo menos um contato com um funcionário público e que pagaram um suborno ou a quem foi pedido um suborno por funcionários públicos, nos últimos 12 meses",Sem dados
+16.6.1,16.6,global,"Despesas públicas primárias como proporção do orçamento original aprovado, por setor (ou por códigos de orçamento ou similares)",Produzido
+16.6.1N,16.6,global,Percentual de cumprimento de obrigações de transparência de ativa no Poder Executivo Federal,Em análise/construção
+16.6.2,16.6,global,Proporção da população satisfeita com a última experiência com serviços públicos,Sem dados
+16.6.2N,16.6,global,"Entes federativos com estrutura de controle interno apresentando as funções de auditoria, controladoria, corregedoria e ouvidoria",Em análise/construção
+16.7.1,16.7,global,"Proporções de cargos (por sexo, idade, pessoas com deficiência e grupos populacionais) em instituições públicas (legislativo nacional e locais, administração pública e tribunais) em relação às distribuições nacionais",Produzido
+16.7.1N,16.7,global,Entes federativos com conselhos municipais de direitos ativos e que se reuniram nos últimos 12 meses,Em análise/construção
+16.7.2,16.7,global,"Proporção da população que considera que os processos de tomada de decisão são inclusivos e adequados, por sexo, idade, deficiência e grupo populacional",Sem dados
+16.8.1,16.8,global,Proporção de membros e direito de voto dos países em desenvolvimento em organizações internacionais,Não se aplica ao Brasil
+16.9.1,16.9,global,"Proporção de crianças com menos de 5 anos cujos nascimentos foram registrados por uma autoridade civil, por idade",Produzido
+16.10.1,16.10,global,"Número de casos verificados de homicídio, sequestro, desaparecimento forçado, detenção arbitrária e tortura de jornalistas, pessoal de mídia, sindicalistas e defensores dos direitos humanos nos últimos 12 meses",Sem dados
+16.10.1N,16.10,global,Percentual de pedidos pela Lei de Acesso à Informação respondidos no prazo no Poder Executivo Federal,Em análise/construção
+16.10.2,16.10,global,"Número de países que adotam e implementam garantias constitucionais, estatutárias e/ou políticas para acesso público à informação",Produzido
+16.10.2N,16.10,global,Entes federativos com regulamentação da Lei de Acesso à Informação,Em análise/construção
+16.a.1,16.a,global,"Existência de instituições nacionais independentes de direitos humanos, de acordo com os Princípios de Paris",Em análise/construção
+16.a.1N,16.a,global,Entes federativos em que a gestão municipal tem política ou programa de promoção de direitos da pessoa em situação de rua,Em análise/construção
+16.b.1,16.b,global,Proporção da população que reportou ter-se sentido pessoalmente discriminada ou assediada nos últimos 12 meses por motivos de discriminação proibidos no âmbito da legislação internacional dos direitos humanos,Sem dados
+17.1.1,17.1,global,"Total das receitas do Governo em percentagem do PIB, por fonte",Produzido
+17.1.2,17.1,global,Percentagem do orçamento do Governo financiada por impostos cobrados internamente,Produzido
+17.2.1,17.2,global,"Assistência oficial ao desenvolvimento líquida, total e para os países menos desenvolvidos, como proporção do Rendimento Nacional Bruto (RNB) dos doadores do Comitê de Ajuda ao Desenvolvimento da Organização para a Cooperação e Desenvolvimento Econômico (OCDE)",Não se aplica ao Brasil
+17.3.1,17.3,global,Recursos financeiros adicionais mobilizados para países em desenvolvimento de múltiplas fontes,Em análise/construção
+17.3.2,17.3,global,Volume de remessas (em dólares dos Estados Unidos) como proporção do PIB total,Produzido
+17.4.1,17.4,global,Serviço da dívida como proporção das exportações de bens e serviços,Produzido
+17.5.1,17.5,global,"Número de países que adotam e implementam regimes de promoção de investimentos para os países em desenvolvimento, incluindo os países menos desenvolvidos",Não se aplica ao Brasil
+17.6.1,17.6,global,"Subscrições de Internet por banda larga de rede fixa por 100 habitantes, por velocidade de ligação",Produzido
+17.7.1,17.7,global,"Montante total de financiamento para países em desenvolvimento para promover o desenvolvimento, transferência, disseminação e difusão de tecnologias ambientalmente seguras e racionais",Em análise/construção
+17.8.1,17.8,global,Proporção de indivíduos que utilizam a Internet,Produzido
+17.9.1,17.9,global,"Valor, em dólares, da assistência técnica e financeira (incluindo cooperação Norte-Sul, Sul-Sul e triangular) destinada a países em desenvolvimento",Em análise/construção
+17.10.1,17.10,global,Média ponderada das tarifas aduaneiras à escala mundial,Não se aplica ao Brasil
+17.11.1,17.11,global,Participação das exportações provenientes dos países em vias de desenvolvimento e dos países menos desenvolvidos nas exportações globais,Não se aplica ao Brasil
+17.12.1,17.12,global,"Média ponderada de tarifas aduaneiras aplicadas aos países em desenvolvimento, países menos desenvolvidos e pequenos Estados insulares em desenvolvimento",Não se aplica ao Brasil
+17.13.1,17.13,global,Painel de indicadores macroeconômicos,Produzido
+17.14.1,17.14,global,Número de países com mecanismos em vigor para reforçar a coerência política do desenvolvimento sustentável,Sem dados
+17.15.1,17.15,global,"Extensão do recurso a quadros de resultados e instrumentos de planejamento delineados pelos beneficiários [country ownership], por parte dos países fornecedores de cooperação para o desenvolvimento",Em análise/construção
+17.16.1,17.16,global,Número de países que reportam progressos na eficácia dos quadros de monitoramento de múltiplos atores que apoiam o cumprimento dos objetivos de desenvolvimento sustentável,Sem dados
+17.17.1,17.17,global,Montante de dólares nos Estados Unidos destinados a parcerias público-privadas para infraestrutura,Em análise/construção
+17.18.1,17.18,global,Indicador de capacidade estatística para monitoramento dos Objetivos do Desenvolvimento Sustentável,Em análise/construção
+17.18.2,17.18,global,Número de países que possuem legislação estatística nacional que cumpre os Princípios Fundamentais das Estatísticas Oficiais,Em análise/construção
+17.18.3,17.18,global,"Número de países com um plano estatístico nacional totalmente financiado e em execução, por fonte de financiamento",Em análise/construção
+17.19.1,17.19,global,Valor em dólares de todos os recursos disponibilizados para fortalecer a capacidade estatística nos países em desenvolvimento,Em análise/construção
+17.19.2,17.19,global,Proporção de países que (a) realizaram pelo menos um Recenseamento da População e da Habitação nos últimos 10 anos; e (b) atingiram 100% de registros de nascimento e 80% de registros de óbitos,Produzido
+17.19.3N,17.19,global,Índice de desempenho socioeconômico,Em análise/construção
+18.1.1,18.1,global,"Nível de ocupação das pessoas com 14 anos ou mais de idade, por cor ou raça, etnia, sexo, grupos de idade e localização geográfica",Em análise/construção
+18.1.2,18.1,global,"Taxa de informalidade das pessoas de 14 anos ou mais de idade ocupadas na semana de referência, por cor ou raça, sexo, setor de atividade do trabalho principal e existência de deficiência",Em análise/construção
+18.1.3,18.1,global,"Rendimento médio habitual do trabalho principal, por cor ou raça, etnia, sexo e território, por grupamento ocupacional e nível de escolaridade",Em análise/construção
+18.1.4,18.1,global,"Razão de rendimento médio habitual do trabalho principal por cor ou raça, etnia, sexo e território, por grupamento ocupacional e nível de escolaridade",Em análise/construção
+18.1.5,18.1,global,"Número médio Média de horas semanais dedicadas pelas pessoas de 14 anos ou mais de idade aos afazeres domésticos e/ou às tarefas de cuidado de pessoas, por cor ou raça, sexo, grupos de idade e localização",Em análise/construção
+18.1.6,18.1,global,Gasto público per capita com políticas de promoção da igualdade racial,Em análise/construção
+18.2.1,18.2,global,"Taxa de vítimas de homicídio intencional, por 100 000 habitantes, por sexo, idade e cor/raça",Em análise/construção
+18.2.2,18.2,global,"Proporção da população por sexo e cor/raça sujeita a violência física, psicológica ou sexual nos últimos 12 meses",Em análise/construção
+18.2.3,18.2,global,"Número de óbitos decorrentes de intervenções policiais por sexo, faixa etária e cor/raça",Em análise/construção
+18.2.4,18.2,global,Taxa de homicídios de mulheres e meninas dentro e fora das residências por raça/cor,Em análise/construção
+18.2.5,18.2,global,"Número de casos de violência contra pessoas LGBTQIAPN+ por cor/raça, idade",Em análise/construção
+18.2.6,18.2,global,"Número de homicídios contra pessoas LGBTQIAPN+ por cor/raça, idade",Em análise/construção
+18.2.7,18.2,global,"Número de denúncias de crimes de ódio associados ao racismo e à injúria racial e misoginia, incluindo crimes cometidos em ambientes virtuais, em relação às populações indígenas e afrodescendentes, segmentado",Em análise/construção
+18.3.1,18.3,global,"Distribuição de pessoas encarceradas por raça/cor, idade, etnia, sexo e tipo de crime",Em análise/construção
+18.3.2,18.3,global,"Distribuição de pessoas encarceradas sem sentença por raça/cor, idade, etnia e sexo",Em análise/construção
+18.3.3,18.3,global,"Número de processos relacionados a racismo/injúria racial, intolerância religiosa, homofobia e transfobia",Em análise/construção
+18.3.4,18.3,global,Proporção de pessoas residentes em municípios com potencial assistência jurídica pela Defensoria Pública por cor/raça,Em análise/construção
+18.3.5,18.3,global,Proporção da população que se sente segura quando caminha sozinha na área onde vive por cor/raça e sexo,Em análise/construção
+18.4.1,18.4,global,"Proporção de assentos ocupados por sexo, cor/raça no Executivo (governador, prefeito) e Legislativo (senador, dep. federal, dep. estadual/distrital, vereador)",Em análise/construção
+18.4.2,18.4,global,"Proporção de pessoas que se candidatam a eleições (candidatos executivo/legislativo), por cor/raça, etnia e sexo, identidade gênero e orientação sexual, tipo de financiamento",Em análise/construção
+18.4.3,18.4,global,"Proporção de servidoras e servidores públicos por cor/raça, etnia, sexo, identidade gênero, orientação sexual e nível da Classificação Brasileira de Ocupações (CBO) nos três Poderes",Em análise/construção
+18.4.4,18.4,global,"Proporção de cargos de médio e alto escalão no setor público ocupados, por cor/raça, etnia, sexo, identidade gênero e orientação sexual",Em análise/construção
+18.4.5,18.4,global,"Participação em cargos gerenciais no setor privado por cor/raça, etnia, sexo, identidade gênero, orientação sexual, por remuneração",Em análise/construção
+18.4.6,18.4,global,"Proporção de assentos em órgãos colegiados e instâncias de participação ocupados conselhos de administração de empresas x público/privado, por cor/raça, etnia, sexo, identidade gênero e orientação sexual",Em análise/construção
+18.5.1,18.5,global,Pessoas indígenas ou quilombolas residentes em territórios regularizados,Em análise/construção
+18.5.2,18.5,global,Proporção de pessoas indígenas ou quilombolas em famílias inscritas no Cadastro Único para programas sociais no total de pessoas indígenas ou quilombolas,Em análise/construção
+18.5.3,18.5,global,Escolas indígenas em que ensino é ministrado em língua indígena ou em língua indígena e em português no total de escolas indígenas (%),Em análise/construção
+18.5.4,18.5,global,Área (ha) de desmatamento e vegetação secundária por classe de cobertura para os recortes de terras indígenas ou territórios quilombolas,Em análise/construção
+18.5.5,18.5,global,Área de mineração (ha) em Terras Indígenas ou territórios quilombolas,Em análise/construção
+18.5.6,18.5,global,População em área de risco de desastre geológico por raça/cor,Em análise/construção
+18.5.7,18.5,global,Índice de Regularização Fundiária de Terras Indígenas,Em análise/construção
+18.6.1,18.6,global,"Proporção de moradores em domicílios com abastecimento de água inadequado por sexo, cor ou raça, pessoa indígena ou quilombola",Em análise/construção
+18.6.2,18.6,global,"Proporção de pessoas moradoras em domicílios com esgotamento sanitário inadequado, por sexo, cor ou raça, pessoa indígena ou quilombola",Em análise/construção
+18.6.3,18.6,global,"Proporção de população urbana vivendo em favelas e comunidades urbanas por sexo, cor ou raça, pessoa indígena ou quilombola",Em análise/construção
+18.6.4,18.6,global,Proporção de pessoas em situação de rua cadastradas no Cadastro Único que receberam acolhimento ou atendimento público,Em análise/construção
+18.6.5,18.6,global,"Déficit habitacional por sexo, cor/raça segundo responsável pelo domicílio",Em análise/construção
+18.7.10,18.7,global,Ausência de atendimento em serviço de saúde por motivo que levou a procurar atendimento por raça/cor e gênero,Em análise/construção
+18.7.3,18.7,global,Percentual da população indígena coberta por Equipes Multiprofissionais de Saúde Indígena (EMSI),Em análise/construção
+18.7.5,18.7,global,"Taxa de cobertura vacinal da população em relação às vacinas incluídas no Programa Nacional de Vacinação, por grupos de idade, raça/cor/etnia",Em análise/construção
+18.7.7,18.7,global,Proporção de municípios em que a gestão municipal desenvolve política e/ou programa para a saúde da população negra,Em análise/construção
+18.7.8,18.7,global,"Percentual de pessoas de 18 anos ou mais que referem diagnóstico de doença mental, por profissional de saúde, a qualquer momento da vida e que atualmente estão fazendo tratamento com psicoterapia ou medicamentos ou que atualmente fazem acompanhamento regular em médico/serviço de saúde, por cor ou raça e segundo tipos de doença mental",Em análise/construção
+18.8.1,18.8,global,Taxa de frequência escolar líquida de 15 a 17 anos por cor ou raça (incluindo indígenas e quilombolas) por sexo e UF,Em análise/construção
+18.8.10,18.8,global,"Percentual de pesquisadores pretos, pardos e indígenas por sexo e UF com bolsa de produtividade em pesquisa",Em análise/construção
+18.8.2,18.8,global,"Taxa de distorção idade-série por raça/cor (incluindo indígenas e quilombolas) na educação básica (desagregada em EFI, II e EM), por sexo e UF",Em análise/construção
+18.8.3,18.8,global,"Taxa de abandono por raça/cor, (incluindo indígenas e quilombolas) na educação básica (desagregada em EFI, II e EM), por sexo e UF",Em análise/construção
+18.8.4,18.8,global,"Proporção de escolas da educação básica que implementaram a Lei 10.639/2003 e 11.465/2008, por UF",Em análise/construção
+18.8.5,18.8,global,"Nota do SAEB dos estudantes por raça/cor, (incluindo indígenas e quilombolas), por sexo e UF",Em análise/construção
+18.8.6,18.8,global,"Taxa de atendimento escolar no ensino superior por raça/cor (incluindo indígenas e quilombolas, (desagregada por curso e tipo de IES), por sexo e UF",Em análise/construção
+18.8.7,18.8,global,Percentual de estudantes pretos e pardos matriculados por sexo e UF em Programas de Pós-Graduação Stricto Sensu,Em análise/construção
+18.8.8,18.8,global,"Quantitativo e percentual de pretos, pardos e indígenas por sexo com título e Mestre e Doutor",Em análise/construção
+18.8.9,18.8,global,Proporção de escolas com acesso a: (a) eletricidade; (b) internet para fins pedagógicos; (c) computadores para fins pedagógicos; (d) infraestrutura e materiais adaptados para alunos com deficiência; (e) água potável; (f) instalações sanitárias separadas por sexo; e (g) instalações básicas para lavagem das mãos (de acordo com as definições dos indicadores WASH),Em análise/construção
+18.9.1,18.9,global,Porcentagem de cadastros com consentimento prévio e informado junto a povos indígenas e afrodescendentes do total de cadastros de acesso ao conhecimento tradicional associado,Em análise/construção
+18.9.2,18.9,global,"Número de notificações de produto acabado e material reprodutivo que repartem benefícios (ou seja, incluindo a repartição de benefícios monetária e não monetária e excluindo as notificações isentas)",Em análise/construção
+18.9.3,18.9,global,Entrada anual de recursos ao Fundo Nacional de Repartição de Benefícios (FNRB),Em análise/construção
+18.9.4,18.9,global,Montantes de recursos repartidos através dos instrumentos de apoio implementados pelo Fundo Nacional de Repartição de Benefícios (FNRB),Em análise/construção
+18.10.1,18.10,global,"Percentual de imigrantes matriculados na educação básica e no ensino superior, por nacionalidade, sexo e UF, segundo nível de escolaridade, em relação ao total de alunos",Em análise/construção
+18.10.2,18.10,global,"Taxa de conclusão do ensino fundamental e ensino médio de pessoas imigrantes no Brasil, por raça/cor e nacionalidade/país de origem",Em análise/construção
+18.10.3,18.10,global,"Razão de imigrantes por nacionalidade, raça/cor e sexo com CID 10 identificada, por capítulo, e o quantitativo de auxílios-doença concedidos",Em análise/construção
+18.10.4,18.10,global,"Razão entre o número de imigrantes e volume de ocorrências médicas, por CID, por nacionalidade, raça/cor e sexo por estado e município",Em análise/construção
+18.10.5,18.10,global,"(a) População imigrante estrangeira em idade de trabalhar (14 anos ou mais) por cor ou raça, por sexo, nível de escolaridade e grupos de idade; (b) Imigrantes estrangeiros ocupados por cor ou raça, por sexo, nível de escolaridade e grupos de idade. (c) Nível de ocupação das pessoas imigrantes estrangeiras por cor ou raça, por sexo, nível de escolaridade e grupos de idade",Em análise/construção
+18.10.6,18.10,global,"Rendimento médio bruto mensal habitual de todos os trabalhos de pessoas imigrantes estrangeiras ocupadas, com rendimento de trabalho, com 14 anos de idade por cor ou raça, por sexo, nível de instrução e grandes grupos ocupacionais",Em análise/construção

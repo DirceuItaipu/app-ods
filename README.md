@@ -38,6 +38,17 @@ python3 -m venv .venv
 .venv/bin/ruff check .    # lint
 ```
 
+## Base de referência
+
+As metas nacionais e os indicadores vêm da [Plataforma ODS Brasil](https://odsbrasil.gov.br),
+mantida pelo IBGE. A extração revisada acompanha o app em `src/ods_core/referencia/`
+(data no nome da pasta) e pode ser refeita com `scripts/extrair_ods_brasil.py`.
+
+```bash
+ods banco atualizar
+ods referencia importar padrao
+```
+
 ## Licença
 
 - Código: [GNU AGPL v3](LICENSE).

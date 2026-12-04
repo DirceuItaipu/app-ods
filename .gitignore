@@ -10,6 +10,8 @@ dados_privados/
 !tests/fixtures/**/*.xlsx
 !demo/**/*.csv
 !demo/**/*.xlsx
+# Base de referência pública (IBGE) distribuída com o app
+!src/ods_core/referencia/**/*.csv
 
 # Bancos de dados locais (SQLite)
 *.db

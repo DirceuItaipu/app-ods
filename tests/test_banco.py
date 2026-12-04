@@ -311,3 +311,22 @@ def test_resposta_com_valor_vazio_vira_pendencia_no_banco(s, org):
     tipos = s.scalars(select(Ocorrencia.tipo).where(Ocorrencia.processamento_id == proc.id)).all()
     assert "pendencia" in tipos
     assert NAO_SE_APLICA in resposta_padrao().values()
+
+
+def test_base_padrao_distribuida_com_o_app(s):
+    """A base ODS Brasil revisada (pública) vem no pacote e é importável sem internet."""
+    from collections import Counter
+
+    from ods_core.metas import METAS_POR_ODS
+    from ods_core.referencia import base_padrao
+
+    v = importar_base_referencia(s, base_padrao())
+    metas = s.scalars(select(RefMeta).where(RefMeta.versao_id == v.id)).all()
+    assert len(metas) == 179
+    por_ods = Counter(m.ods for m in metas)
+    assert {o: por_ods[o] for o in range(1, 18)} == METAS_POR_ODS
+    assert por_ods[18] == 10
+    tipos = {m.codigo: m.tipo for m in metas}
+    assert tipos["2.5"] == tipos["5.b"] == "desdobrada"
+    assert tipos["8.a"] == tipos["17.2"] == tipos["17.8"] == "somente_global"
+    assert all(m.texto_exibido for m in metas)

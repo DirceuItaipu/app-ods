@@ -6,6 +6,7 @@ dados/
 *.xlsx
 *.xls
 *.csv
+!src/ods_core/referencia/**/*.csv
 *.db
 *.sqlite
 *.sqlite3

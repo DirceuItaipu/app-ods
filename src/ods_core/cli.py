@@ -3,7 +3,7 @@
 ods --version
 ods resumo ARQUIVO.xlsx            # processa um export do Cognito e mostra só contagens
 ods banco atualizar                # cria/atualiza as tabelas (ODS_BANCO_URL)
-ods referencia importar ORIGEM     # importa a base ODS Brasil (pasta CSV ou .xlsx)
+ods referencia importar ORIGEM     # importa a base ODS Brasil (pasta CSV, .xlsx ou "padrao")
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     p_banco.add_argument("acao", choices=["atualizar"])
     p_ref = sub.add_parser("referencia", help="base de referência ODS Brasil")
     p_ref.add_argument("acao", choices=["importar"])
-    p_ref.add_argument("origem")
+    p_ref.add_argument("origem", help='pasta CSV, arquivo .xlsx ou "padrao" (base distribuída)')
     args = parser.parse_args(argv)
 
     if args.comando == "resumo":
@@ -71,7 +71,10 @@ def main(argv: list[str] | None = None) -> int:
         motor = criar_motor()
         migrar(motor)
         with fabrica_sessoes(motor)() as s:
-            v = importar_base_referencia(s, args.origem)
+            from ods_core.referencia import base_padrao
+
+            origem = base_padrao() if args.origem == "padrao" else args.origem
+            v = importar_base_referencia(s, origem)
             s.commit()
             print(
                 f"Base importada: versão {v.id}, extraída em {v.data_extracao}, "
