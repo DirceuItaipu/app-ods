@@ -4,6 +4,7 @@ ods --version
 ods resumo ARQUIVO.xlsx            # processa um export do Cognito e mostra só contagens
 ods banco atualizar                # cria/atualiza as tabelas (ODS_BANCO_URL)
 ods referencia importar ORIGEM     # importa a base ODS Brasil (pasta CSV, .xlsx ou "padrao")
+ods admin criar                    # cria um administrador (a senha é digitada, sem eco)
 """
 
 from __future__ import annotations
@@ -54,6 +55,8 @@ def main(argv: list[str] | None = None) -> int:
     p_ref = sub.add_parser("referencia", help="base de referência ODS Brasil")
     p_ref.add_argument("acao", choices=["importar"])
     p_ref.add_argument("origem", help='pasta CSV, arquivo .xlsx ou "padrao" (base distribuída)')
+    p_admin = sub.add_parser("admin", help="administradores")
+    p_admin.add_argument("acao", choices=["criar"])
     args = parser.parse_args(argv)
 
     if args.comando == "resumo":
@@ -81,7 +84,52 @@ def main(argv: list[str] | None = None) -> int:
                 f"{len(v.metas)} metas"
             )
         return 0
+    if args.comando == "admin":
+        return _criar_admin()
     print(f"App ODS {__version__}")
+    return 0
+
+
+def _criar_admin() -> int:
+    """Cria (ou promove) um administrador. A senha é lida sem eco e nunca é exibida."""
+    import getpass
+
+    from ods_core.banco.acesso import ErroAcesso, definir_senha
+    from ods_core.banco.auditoria import registrar
+    from ods_core.banco.cadastros import criar_organizacao, obter_ou_criar_usuario
+    from ods_core.banco.modelos import Organizacao
+    from ods_core.banco.sessao import criar_motor, fabrica_sessoes, migrar
+
+    motor = criar_motor()
+    migrar(motor)
+    with fabrica_sessoes(motor)() as s:
+        org = s.query(Organizacao).order_by(Organizacao.id).first()
+        if org is None:
+            nome_org = input("Nome da organização: ").strip()
+            if not nome_org:
+                print("Nome da organização é obrigatório.")
+                return 1
+            org = criar_organizacao(s, nome_org)
+        nome = input("Nome do administrador: ").strip()
+        email = input("E-mail (usado no login): ").strip()
+        if not nome or "@" not in email:
+            print("Informe nome e e-mail válidos.")
+            return 1
+        senha = getpass.getpass("Senha (não aparece ao digitar): ")
+        if senha != getpass.getpass("Repita a senha: "):
+            print("As senhas não conferem. Nada foi gravado.")
+            return 1
+        usuario = obter_ou_criar_usuario(s, org, nome, email, "administrador")
+        usuario.perfil, usuario.ativo = "administrador", True
+        try:
+            definir_senha(s, usuario, senha, usuario.id)
+        except ErroAcesso as e:
+            print(e, "Nada foi gravado.")
+            s.rollback()
+            return 1
+        registrar(s, "criar_admin_cli", "usuario", usuario.id, usuario.id)
+        s.commit()
+        print(f"Administrador {usuario.nome} <{usuario.email}> pronto.")
     return 0
 
 

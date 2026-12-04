@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 import pandas as pd
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ods_core.banco.auditoria import registrar
@@ -128,6 +128,13 @@ def processar_ciclo(
     """Roda o método sobre as respostas do ciclo e grava tudo (§7.3: parâmetros e versões)."""
     from ods_core.banco.pendencias import ajustes_do_ciclo
 
+    enviadas = s.scalar(
+        select(func.count(Resposta.id)).where(
+            Resposta.ciclo_id == ciclo.id, Resposta.status == "enviada"
+        )
+    )
+    if not enviadas:
+        raise ValueError("Nenhuma resposta enviada neste ciclo: não há o que processar.")
     campos = Parametros.__dataclass_fields__
     parametros = Parametros(**{k: v for k, v in ciclo.parametros.items() if k in campos})
     salvas_corr, salvas_exc = ajustes_do_ciclo(s, ciclo)

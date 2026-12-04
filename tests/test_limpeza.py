@@ -151,3 +151,26 @@ def test_orcamento_zero_sem_oficial_gera_alerta():
         [{"programa": "000000001 : P", "gestor": "Ana", "itens": resposta_padrao(), "orcamento": 0}]
     )
     assert ("1000", "orcamento") in _regras(limpar(coleta), "alerta")
+
+
+def test_sem_orcamento_informado_usa_oficial_sem_alerta():
+    cad = Cadastro(orcamento_oficial={"000000001": 5000.0})
+    coleta = montar_coleta(
+        [
+            {
+                "programa": "000000001 : P",
+                "gestor": "Ana",
+                "itens": resposta_padrao(),
+                "orcamento": float("nan"),
+            }
+        ]
+    )
+    r = limpar(coleta, cad)
+    assert r.respostas.loc["1000", "orcamento_usado"] == 5000.0
+    assert ("1000", "orcamento") not in _regras(r, "alerta")
+
+
+def test_formato_de_moeda_brasileiro():
+    from ods_core.limpeza import moeda
+
+    assert moeda(1234567.8) == "1.234.567,80"

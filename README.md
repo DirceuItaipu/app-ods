@@ -29,11 +29,31 @@ docker compose up -d --build   # constrói e liga o app
 
 Acesse <http://localhost:8501>. Para desligar: `docker compose down`.
 
+### Primeiro acesso
+
+Crie o primeiro administrador (a senha é digitada por você e não aparece na tela):
+
+```bash
+docker compose exec app ods admin criar
+```
+
+Depois, no app: **Ciclos e cadastros** → criar ciclo (a base ODS Brasil e os critérios
+padrão são carregados automaticamente) → importar o cadastro em Excel → abrir a coleta →
+**Links dos gestores** (gera a lista para enviar pelo e-mail corporativo).
+
+### Demonstração local (dados fictícios)
+
+```bash
+ODS_BANCO_URL=sqlite:///dados/demo_interface.db .venv/bin/python scripts/semear_demo_local.py
+```
+
+As credenciais de teste ficam em `dados/credenciais_demo.txt` (fora do Git).
+
 ## Como desenvolver
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -e ".[app,dev]"
+.venv/bin/pip install --prefer-binary -e ".[app,dev]"
 .venv/bin/pytest          # testes
 .venv/bin/ruff check .    # lint
 ```

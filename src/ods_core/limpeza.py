@@ -30,6 +30,12 @@ from ods_core.parametros import Parametros
 
 ETAPA = "limpeza"
 
+
+def moeda(valor: float) -> str:
+    """1234567.8 → '1.234.567,80' (formato brasileiro)."""
+    return f"{valor:,.2f}".replace(",", "§").replace(".", ",").replace("§", ".")
+
+
 VALIDA = "valida"
 PENDENTE = "pendente"
 DESCARTADA = "descartada"
@@ -160,12 +166,13 @@ def limpar(
         informado = resp.at[rid, "orcamento"]
         oficial = cadastro.orcamento_oficial.get(codigo) if isinstance(codigo, str) else None
         if oficial is not None:
-            if not np.isclose(informado, oficial, rtol=0, atol=0.005):
+            # Sem valor informado (ex.: coleta pelo app) usa-se o oficial sem alerta.
+            if not pd.isna(informado) and not np.isclose(informado, oficial, rtol=0, atol=0.005):
                 registrar(
                     rid,
                     "orcamento",
                     "alerta",
-                    f"orçamento informado ({informado:,.2f}) ≠ oficial ({oficial:,.2f}); "
+                    f"orçamento informado ({moeda(informado)}) ≠ oficial ({moeda(oficial)}); "
                     "usado o oficial",
                 )
             resp.at[rid, "orcamento_usado"] = float(oficial)

@@ -347,3 +347,9 @@ def test_criterios_padrao_cobrem_a_base(s, org):
     ciclo = criar_ciclo(s, org, 2025)
     n = s.scalar(select(func.count()).where(CriterioNivel.ciclo_id == ciclo.id))
     assert n == 179 * 4
+
+
+def test_processar_ciclo_sem_respostas_da_mensagem_clara(s, org):
+    ciclo = criar_ciclo(s, org, 2025)
+    with pytest.raises(ValueError, match="Nenhuma resposta enviada"):
+        processar_ciclo(s, ciclo)

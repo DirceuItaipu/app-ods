@@ -49,3 +49,6 @@ htmlcov/
 
 # Banco de dados local (criado pelo app)
 dados/
+
+# Configuração local do Claude Code (pré-visualização)
+.claude/
