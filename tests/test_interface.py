@@ -63,3 +63,63 @@ def test_admin_entra_e_ve_o_menu(banco):
     assert not at.exception
     assert at.session_state["usuario_id"] is not None
     assert any(b.label == "Sair" for b in at.sidebar.button)
+
+
+def _pagina_pendencias():
+    """Executada pelo AppTest: abre a página de Pendências já logado."""
+    from datetime import UTC, datetime
+
+    import streamlit as st
+
+    from ods_app.paginas import pendencias
+
+    st.session_state.setdefault("usuario_id", 1)
+    st.session_state["ultimo_uso"] = datetime.now(UTC)
+    pendencias.pagina()
+
+
+def test_pagina_de_pendencias_com_codigo_invalido(banco):
+    """Pendência sem programa associado (código inválido) não pode quebrar a tela."""
+    from conftest import montar_coleta, resposta_padrao
+
+    from ods_core.banco.cadastros import criar_ciclo, obter_ou_criar_usuario
+    from ods_core.banco.modelos import Organizacao
+    from ods_core.banco.resultados import importar_coleta, processar_ciclo
+    from ods_core.parametros import Parametros
+
+    motor, _ = banco
+    with fabrica_sessoes(motor)() as s:
+        org = s.scalar(select(Organizacao))
+        ciclo = criar_ciclo(s, org, 2025, Parametros(simulacoes_monte_carlo=200))
+        obter_ou_criar_usuario(s, org, "Gestora", "g@exemplo.org")
+        importar_coleta(
+            s,
+            ciclo,
+            montar_coleta(
+                [
+                    {
+                        "programa": "Programa sem código",
+                        "gestor": "Gestora",
+                        "itens": resposta_padrao(),
+                    },
+                    # dois respondentes que discordam → pendência COM programa associado
+                    {
+                        "programa": "000000001 : Com código",
+                        "gestor": "Gestora",
+                        "itens": resposta_padrao(),
+                    },
+                    {
+                        "programa": "000000001 : Com código",
+                        "gestor": "Outro",
+                        "itens": resposta_padrao((1, 2, 3), (4, 5), (6,)),
+                    },
+                ]
+            ),
+        )
+        processar_ciclo(s, ciclo)
+        s.commit()
+    at = AppTest.from_function(_pagina_pendencias).run(timeout=30)
+    assert not at.exception, at.exception
+    textos = " ".join(e.label for e in at.expander)
+    assert "Programa sem código" in textos and "nan" not in textos.lower()
+    assert "000000001" in textos  # a de concordância também aparece

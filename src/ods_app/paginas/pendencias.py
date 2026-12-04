@@ -57,11 +57,12 @@ def pagina() -> None:
     abertas = tabela[tabela["status"] == "aberta"]
     st.caption(f"{len(abertas)} aberta(s) de {len(tabela)} no último processamento.")
     for linha in abertas.itertuples(index=False):
-        titulo = linha.programa or linha.texto_programa or "(sem programa)"
+        programa, texto = estado.valor(linha.programa), estado.valor(linha.texto_programa)
+        titulo = programa or texto or "(sem programa)"
         with st.expander(f"⚠️ {estado.md(titulo)} — {linha.regra}", expanded=True):
             st.write(estado.md(linha.detalhe))
-            if linha.texto_programa:
-                st.caption(f"Como veio no arquivo: {estado.md(linha.texto_programa)}")
+            if texto:
+                st.caption(f"Como veio no arquivo: {estado.md(texto)}")
             oid = int(linha.id)
             if linha.regra == "codigo":
                 escolha = st.selectbox(
@@ -73,24 +74,20 @@ def pagina() -> None:
                 )
                 if escolha and st.button("Associar a este programa", key=f"bcod_{oid}"):
                     _executar(
-                        lambda s, c, u, t=linha.texto_programa, e=escolha, i=oid: corrigir_codigo(
-                            s, c, t, e, u, i
-                        )
+                        lambda s, c, u, t=texto, e=escolha, i=oid: corrigir_codigo(s, c, t, e, u, i)
                     )
             elif linha.regra == "concordancia_baixa":
                 col1, col2 = st.columns(2)
                 if col1.button("Reabrir para resposta conjunta", key=f"reab_{oid}", type="primary"):
                     _executar(
-                        lambda s, c, u, p=linha.programa, i=oid: reabrir_para_resposta_conjunta(
+                        lambda s, c, u, p=programa, i=oid: reabrir_para_resposta_conjunta(
                             s, c, p, u, i
                         )
                     )
                 just = col2.text_area("Justificativa da exceção (obrigatória)", key=f"just_{oid}")
                 if col2.button("Seguir sem reenvio (exceção)", key=f"exc_{oid}"):
                     _executar(
-                        lambda s, c, u, p=linha.programa, j=just, i=oid: aceitar_excecao(
-                            s, c, p, j, u, i
-                        )
+                        lambda s, c, u, p=programa, j=just, i=oid: aceitar_excecao(s, c, p, j, u, i)
                     )
             else:
                 st.info(ORIENTACAO.get(linha.regra, "Resolva na origem e processe de novo."))

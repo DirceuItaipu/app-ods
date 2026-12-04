@@ -73,6 +73,41 @@ def pagina() -> None:
 
     if ciclo is None:
         return
+    with estado.sessao() as s:
+        from sqlalchemy import func
+
+        from ods_core.banco.modelos import Ciclo, Processamento
+
+        linhas = []
+        for c in s.scalars(
+            select(Ciclo)
+            .where(Ciclo.organizacao_id == ciclo.organizacao_id)
+            .order_by(Ciclo.ano.desc())
+        ):
+            n, ult = s.execute(
+                select(func.count(Processamento.id), func.max(Processamento.executado_em)).where(
+                    Processamento.ciclo_id == c.id
+                )
+            ).one()
+            linhas.append(
+                {
+                    "Ano": c.ano,
+                    "Situação": estado.ESTADOS[c.estado],
+                    "Processamentos": n,
+                    "Último processamento": f"{ult:%d/%m/%Y %H:%M}" if ult else "—",
+                    "Publicado": "sim" if c.processamento_publicado_id else "não",
+                    "Origem": "histórico (reprocessado)"
+                    if c.parametros.get("historico")
+                    else "demonstração"
+                    if c.parametros.get("demonstracao")
+                    else "coleta no app",
+                }
+            )
+    st.markdown(
+        "**Ciclos da organização** — para trabalhar em outro ciclo, escolha-o no "
+        "seletor **Ciclo** da barra lateral."
+    )
+    st.dataframe(linhas, hide_index=True, use_container_width=True)
     st.subheader(f"Ciclo {ciclo.ano} — {estado.ESTADOS[ciclo.estado]}")
     col1, col2 = st.columns(2)
     with col1:

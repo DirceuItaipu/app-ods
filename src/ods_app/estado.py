@@ -138,6 +138,17 @@ ESTADOS = {
 }
 
 
-def md(texto: str | None) -> str:
-    """Texto seguro para st.markdown: evita que '$', '*', '_' etc. virem formatação."""
-    return re.sub(r"([\\$*_`#|<>\[\]])", r"\\\1", texto or "")
+def valor(v) -> str | None:
+    """Texto ou None — trata None, NaN do pandas e textos vazios como ausentes."""
+    if v is None or (isinstance(v, float) and v != v):
+        return None
+    texto = str(v).strip()
+    return texto or None
+
+
+def md(texto) -> str:
+    """Texto seguro para st.markdown: evita que '$', '*', '_' etc. virem formatação.
+
+    Aceita qualquer valor; ausentes (None, NaN) viram texto vazio.
+    """
+    return re.sub(r"([\\$*_`#|<>\[\]])", r"\\\1", valor(texto) or "")
