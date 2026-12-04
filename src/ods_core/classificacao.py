@@ -56,6 +56,8 @@ class Classificacao:
     grupo_das_categorias: pd.Series | None = None
     arvore: Arvore | None = None
     pesos: np.ndarray | None = None
+    #: Dimensões usadas na clusterização (> 2 só com autovalores empatados — decisão M11).
+    dimensoes_clusterizacao: int = 2
 
     @property
     def alertas(self) -> list[str]:
@@ -79,14 +81,32 @@ def _alerta_escore(categoria: str, medio: float, maximo: float) -> str | None:
     return None
 
 
+def dimensoes_para_clusterizar(autovalores: np.ndarray, desejadas: int, tol: float = 1e-8) -> int:
+    """Nº de dimensões para a clusterização (decisão M11).
+
+    Se o último autovalor retido empata com o seguinte, o plano das ``desejadas``
+    dimensões não é único (qualquer rotação dentro do autoespaço é válida) e o
+    resultado dependeria da biblioteca numérica. Nesse caso incluem-se as
+    dimensões empatadas — as distâncias passam a não depender da rotação.
+    """
+    d = min(desejadas, len(autovalores))
+    while d < len(autovalores) and abs(autovalores[d - 1] - autovalores[d]) <= tol * autovalores[0]:
+        d += 1
+    return max(d, 1)
+
+
 def classificar(respostas_meta: pd.Series, parametros: Parametros | None = None) -> Classificacao:
     """Classifica uma resposta (meta → categoria) já validada e significativa."""
     p = parametros or Parametros()
     contagens = tabela_contingencia(respostas_meta)
     tabela = preparar_tabela(contagens, p.anacor_proporcoes)
-    ca = anacor(tabela, p.anacor_dimensoes)
+    ca_mapa = anacor(tabela, p.anacor_dimensoes)  # mapa perceptual (2D)
+    dimensoes = dimensoes_para_clusterizar(ca_mapa.autovalores, p.anacor_dimensoes)
+    ca = ca_mapa if dimensoes == ca_mapa.n_dimensoes else anacor(tabela, dimensoes)
     frequencia = contagens.sum(axis=0)
-    coord_l, coord_c = ca.linhas.to_numpy(), ca.colunas.to_numpy()
+    # Arredondamento: pontos idênticos ficam idênticos em qualquer plataforma.
+    coord_l = np.round(ca.linhas.to_numpy(), 10)
+    coord_c = np.round(ca.colunas.to_numpy(), 10)
     categorias = list(ca.colunas.index)
 
     def mais_frequente(opcoes: list[str], centro: np.ndarray | None = None) -> str:
@@ -101,7 +121,8 @@ def classificar(respostas_meta: pd.Series, parametros: Parametros | None = None)
         return min(opcoes, key=chave)
 
     linhas = []
-    resultado = Classificacao(contagens, residuos_ajustados(tabela), ca, pd.DataFrame())
+    resultado = Classificacao(contagens, residuos_ajustados(tabela), ca_mapa, pd.DataFrame())
+    resultado.dimensoes_clusterizacao = dimensoes
 
     if ca.n_dimensoes == 1:
         # Uma só dimensão: categoria do mesmo lado do eixo.
@@ -136,7 +157,7 @@ def classificar(respostas_meta: pd.Series, parametros: Parametros | None = None)
         for ods, g in zip(ca.linhas.index, grupos, strict=True):
             cat, regra = rotulo_grupo[int(g)]
             linhas.append({"ods": ods, "grupo": int(g), "categoria": cat, "regra": regra})
-        dims = list(ca.linhas.columns)
+        dims = list(ca.linhas.columns)  # dimensões usadas na clusterização
         resultado.k, resultado.escolha_k = k, escolha
         resultado.centros = pd.DataFrame(centros, index=range(1, len(centros) + 1), columns=dims)
         resultado.grupo_das_categorias = grupo_cat

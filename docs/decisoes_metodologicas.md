@@ -22,6 +22,7 @@ refletida no código e nos testes.
 | M7 | 04/12/2026 | Empate de frequência entre categorias do mesmo grupo → a mais próxima do centróide; persistindo, a ordem Alta, Média, Baixa, Não se Aplica. |
 | M8 | 04/12/2026 | Uma só dimensão (2 categorias): o ODS recebe a categoria do mesmo lado do eixo; coordenada zero → a mais frequente. |
 | M9 | 04/12/2026 | Reprodução do HCPC: Ward com pesos = total da linha, pontos ordenados pela 1ª coordenada, consolidação por **k-means de Hartigan-Wong** (o padrão do R) sem pesos, até 10 iterações, grupos numerados pela 1ª coordenada do centro. Paridade verificada contra o FactoMineR 2.12 (coordenadas, autovalores e grupos idênticos). |
+| M11 | 04/12/2026 | Se o 2º autovalor empata com o 3º (ex.: cada ODS respondeu uma só categoria em todas as metas), o plano 2D não é único e o resultado dependeria da biblioteca numérica. Nesse caso a clusterização usa todas as dimensões empatadas (distâncias invariantes à rotação); o mapa perceptual continua em 2D e o caso é registrado. Coordenadas arredondadas a 10⁻¹⁰ antes de agrupar. Nenhum programa de 2024 cai nesse caso. |
 | M10 | 04/12/2026 | Escore ordinal (validação, não decide): alerta quando o rótulo fica acima da maior resposta dada ao ODS ou abaixo da média do ODS arredondada para baixo. |
 
 ## Resultados de referência (ciclo 2024)

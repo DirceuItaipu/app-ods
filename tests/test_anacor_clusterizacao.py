@@ -166,3 +166,32 @@ def test_classificacao_reprodutivel():
     p = Parametros(criterio_k="gap", gap_referencias=10)
     a, b = classificar(s, p), classificar(s, p)
     pd.testing.assert_frame_equal(a.rotulos, b.rotulos)
+
+
+def test_autovalores_empatados_usam_todas_as_dimensoes():
+    from ods_core.classificacao import dimensoes_para_clusterizar
+
+    assert dimensoes_para_clusterizar(np.array([0.5, 0.2, 0.1]), 2) == 2
+    assert dimensoes_para_clusterizar(np.array([1.0, 1.0, 1.0]), 2) == 3
+    assert dimensoes_para_clusterizar(np.array([0.5, 0.2, 0.2]), 2) == 3
+    c = classificar(pd.Series(resposta_padrao(), index=METAS))  # associação perfeita
+    assert c.dimensoes_clusterizacao == 3
+    assert c.ca.n_dimensoes == 2  # o mapa perceptual continua em 2D
+
+
+def test_independente_de_rotacao_no_autoespaco():
+    """Simula outra biblioteca numérica: girar as coordenadas não muda os rótulos."""
+    from ods_core.clusterizacao import particionar
+
+    s = pd.Series(resposta_padrao(), index=METAS)
+    c = classificar(s)
+    x = c.ca.linhas.to_numpy()
+    base = anacor(preparar_tabela(c.contagens, True), 3).linhas.to_numpy()
+    ang = 0.7
+    rot = np.array([[1, 0, 0], [0, np.cos(ang), -np.sin(ang)], [0, np.sin(ang), np.cos(ang)]])
+    g1, _, _ = particionar(np.round(base, 10), c.pesos, c.k)
+    g2, _, _ = particionar(np.round(base @ rot, 10), c.pesos, c.k)
+    # mesma partição (a numeração pode mudar com a rotação)
+    pares = {(a, b) for a, b in zip(g1, g2, strict=True)}
+    assert len(pares) == len(set(g1))
+    assert x.shape[1] == 2

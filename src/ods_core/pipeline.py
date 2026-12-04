@@ -93,6 +93,12 @@ def processar(
             rid = linha["resposta_escolhida"]
             c = classificar(limpeza.itens.loc[rid], parametros)
             classificacoes[codigo] = c
+            if c.dimensoes_clusterizacao > parametros.anacor_dimensoes:
+                log_cla.append(
+                    Ocorrencia("classificacao", "autovalores_empatados", "informacao",
+                               f"plano 2D indefinido; clusterização com "
+                               f"{c.dimensoes_clusterizacao} dimensões", rid, codigo)
+                )  # fmt: skip
             for ods, alerta in c.rotulos["alerta"].dropna().items():
                 log_cla.append(
                     Ocorrencia("classificacao", "escore_ordinal", "alerta",
