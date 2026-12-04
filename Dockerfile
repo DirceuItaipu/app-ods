@@ -13,7 +13,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # 3. Usuário sem privilégios de administrador (segurança)
-RUN useradd --create-home --uid 1000 ods
+RUN useradd --create-home --uid 1000 ods && mkdir -p /app/dados && chown ods /app/dados
 
 # 4. Copia o código e instala o app com a interface web
 COPY pyproject.toml README.md LICENSE ./

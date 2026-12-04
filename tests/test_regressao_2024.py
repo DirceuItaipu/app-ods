@@ -175,3 +175,27 @@ def test_rotulos_automaticos_concordam_com_publicados(resultado, rotulos_publica
     assert juntos.index.get_level_values(0).nunique() == 55
     concordancia = (juntos["rotulo"] == juntos["publicado"]).mean()
     assert concordancia >= 0.90, f"concordância caiu para {concordancia:.1%}"
+
+
+# --- Fase 3: o mesmo resultado passando pelo banco -------------------------------
+
+
+def test_processamento_pelo_banco_igual_ao_direto(tmp_path, coleta, resultado):
+    from ods_core.banco.cadastros import criar_ciclo, criar_organizacao
+    from ods_core.banco.resultados import importar_coleta, processar_ciclo
+    from ods_core.banco.sessao import criar_motor, fabrica_sessoes, migrar
+
+    motor = criar_motor(f"sqlite:///{tmp_path / 'regressao.db'}")
+    migrar(motor)
+    with fabrica_sessoes(motor)() as s:
+        ciclo = criar_ciclo(s, criar_organizacao(s, "Teste"), 2024)
+        respostas = importar_coleta(s, ciclo, coleta)
+        _, pelo_banco = processar_ciclo(s, ciclo)
+        s.commit()
+    # Os ids mudam (id do banco × id do Cognito); as decisões e os rótulos não.
+    assert len(respostas) == 93
+    direto = resultado.programas["situacao"].sort_index()
+    assert pelo_banco.programas["situacao"].sort_index().equals(direto)
+    a = resultado.rotulos.set_index(["codigo", "ods"])["rotulo"].sort_index()
+    b = pelo_banco.rotulos.set_index(["codigo", "ods"])["rotulo"].sort_index()
+    assert a.equals(b)

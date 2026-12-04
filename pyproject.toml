@@ -16,6 +16,8 @@ dependencies = [
     "pandas>=2.2",
     "scipy>=1.13",
     "openpyxl>=3.1",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
 ]
 
 [project.optional-dependencies]
@@ -34,6 +36,9 @@ ods = "ods_core.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"ods_core.banco" = ["migracoes/*.py", "migracoes/*.mako", "migracoes/versions/*.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

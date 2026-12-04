@@ -11,7 +11,7 @@ refletida no código e nos testes.
 | M1 | 04/12/2026 | Envios duplicados do mesmo gestor são resolvidos **antes** da regra 100% "Não se Aplica": vale o envio mais recente, mesmo que um envio anterior fosse 100% NA. |
 | M2 | 04/12/2026 | Concordância exatamente igual ao corte é aceita (tolerância de 10⁻⁹ para arredondamento). |
 | M3 | 04/12/2026 | Sem gestor efetivo cadastrado, programa multirrespondente fica **pendente** (não há escolha automática de respondente). |
-| M4 | 04/12/2026 | Monte Carlo: tabelas aleatórias com as margens fixas (como o `chisq.test(simulate.p.value = TRUE)` do R), p = (1 + nº de estatísticas ≥ observada) / (B + 1), semente derivada da semente do ciclo e do identificador da resposta — o resultado de uma resposta não depende das demais. Com B = 10.000, a resposta limítrofe de 2024 (p ≈ 0,047) é estável; com B = 2.000 (padrão do R) ela muda de lado em ~12% das sementes. |
+| M4 | 04/12/2026 | Monte Carlo: tabelas aleatórias com as margens fixas (como o `chisq.test(simulate.p.value = TRUE)` do R), p = (1 + nº de estatísticas ≥ observada) / (B + 1), semente derivada da semente do ciclo e do **conteúdo** da resposta — o resultado de uma resposta não depende das demais nem do identificador (reimportar a mesma planilha dá os mesmos p-valores). Com B = 10.000, a resposta limítrofe de 2024 (p ≈ 0,047) é estável; com B = 2.000 (padrão do R) ela muda de lado em ~12% das sementes. |
 
 ## Fase 2 — ANACOR, clusterização e rótulo
 

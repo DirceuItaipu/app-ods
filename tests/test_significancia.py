@@ -75,6 +75,9 @@ def test_reprodutivel_com_semente_fixa_e_independente_do_lote():
     assert lote.loc["r2", "p_monte_carlo"] == sozinho.loc["r2", "p_monte_carlo"]
     de_novo, _ = testar_respostas(itens, p)
     pd.testing.assert_frame_equal(lote, de_novo)
+    # mesma resposta com outro identificador → mesmo p-valor
+    outro_id, _ = testar_respostas(itens.rename(index={"r2": "outro"}), p)
+    assert outro_id.loc["outro", "p_monte_carlo"] == lote.loc["r2", "p_monte_carlo"]
     assert gerador_para("r2", 1).random() != gerador_para("r2", 2).random()
 
 

@@ -10,4 +10,9 @@ services:
     # 127.0.0.1 = acessível só neste computador (em produção, ficará atrás de proxy HTTPS)
     ports:
       - "127.0.0.1:8501:8501"
+    environment:
+      ODS_BANCO_URL: sqlite:////app/dados/ods.db
+    # O banco fica na pasta dados/ do computador (sobrevive à recriação do contêiner)
+    volumes:
+      - ./dados:/app/dados
     restart: unless-stopped

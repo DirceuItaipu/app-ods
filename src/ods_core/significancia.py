@@ -78,6 +78,12 @@ def gerador_para(chave: str, semente: int) -> np.random.Generator:
     return np.random.default_rng(np.random.SeedSequence([semente, zlib.crc32(chave.encode())]))
 
 
+def chave_conteudo(respostas_meta: pd.Series) -> str:
+    """Chave da semente a partir do conteúdo (meta=resposta): a mesma resposta tem
+    sempre o mesmo p-valor, mesmo reimportada com outro identificador."""
+    return "|".join(f"{m}={v}" for m, v in respostas_meta.items())
+
+
 def testar_respostas(
     itens: pd.DataFrame,
     parametros: Parametros | None = None,
@@ -95,7 +101,7 @@ def testar_respostas(
         resultado = testar_tabela(
             tabela_contingencia(respostas_meta),
             parametros.simulacoes_monte_carlo,
-            gerador_para(str(rid), parametros.semente),
+            gerador_para(chave_conteudo(respostas_meta), parametros.semente),
         )
         resultado["significativo"] = bool(
             resultado["testavel"] and resultado["p_monte_carlo"] < parametros.alfa

@@ -1,7 +1,9 @@
 """Linha de comando do App ODS (processamento em lote).
 
 ods --version
-ods resumo ARQUIVO.xlsx     # processa um export do Cognito e mostra só contagens
+ods resumo ARQUIVO.xlsx            # processa um export do Cognito e mostra só contagens
+ods banco atualizar                # cria/atualiza as tabelas (ODS_BANCO_URL)
+ods referencia importar ORIGEM     # importa a base ODS Brasil (pasta CSV ou .xlsx)
 """
 
 from __future__ import annotations
@@ -47,10 +49,35 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="comando")
     p_resumo = sub.add_parser("resumo", help="processa um export do Cognito e mostra contagens")
     p_resumo.add_argument("arquivo")
+    p_banco = sub.add_parser("banco", help="banco de dados")
+    p_banco.add_argument("acao", choices=["atualizar"])
+    p_ref = sub.add_parser("referencia", help="base de referência ODS Brasil")
+    p_ref.add_argument("acao", choices=["importar"])
+    p_ref.add_argument("origem")
     args = parser.parse_args(argv)
 
     if args.comando == "resumo":
         return _resumo(args.arquivo)
+    if args.comando == "banco":
+        from ods_core.banco.sessao import criar_motor, migrar, url_banco
+
+        migrar(criar_motor())
+        print(f"Banco atualizado: {url_banco().split('@')[-1]}")
+        return 0
+    if args.comando == "referencia":
+        from ods_core.banco.referencia import importar_base_referencia
+        from ods_core.banco.sessao import criar_motor, fabrica_sessoes, migrar
+
+        motor = criar_motor()
+        migrar(motor)
+        with fabrica_sessoes(motor)() as s:
+            v = importar_base_referencia(s, args.origem)
+            s.commit()
+            print(
+                f"Base importada: versão {v.id}, extraída em {v.data_extracao}, "
+                f"{len(v.metas)} metas"
+            )
+        return 0
     print(f"App ODS {__version__}")
     return 0
 

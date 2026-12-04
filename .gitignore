@@ -44,3 +44,6 @@ htmlcov/
 .DS_Store
 .vscode/
 .idea/
+
+# Banco de dados local (criado pelo app)
+dados/

@@ -2,6 +2,7 @@
 
 # DADOS REAIS — nunca entram na imagem
 dados_privados/
+dados/
 *.xlsx
 *.xls
 *.csv
