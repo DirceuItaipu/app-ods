@@ -8,7 +8,28 @@ O app automatiza uma metodologia baseada em aprendizado de máquina não supervi
 coleta das respostas dos gestores, limpeza, concordância entre respondentes, teste de
 significância, classificação automática, revisão, agregação por nível hierárquico e relatórios.
 
-> **Status:** em desenvolvimento (fase 0 — estrutura do projeto).
+> **Status:** versão 0.1 — coleta, processamento, agregação, painel e relatórios completos.
+
+## Documentação
+
+| Documento | Para quem |
+|---|---|
+| [Guia de instalação](docs/guia_instalacao.md) | quem vai instalar (Docker, passo a passo, backup) |
+| [Manual do usuário](docs/manual_usuario.md) | administradores, gerência, gestores e leitores |
+| [Nota metodológica](docs/nota_metodologica.md) | quem quer entender o método |
+| [Decisões metodológicas](docs/decisoes_metodologicas.md) | registro de cada decisão de implementação |
+| [Guia do desenvolvedor](docs/guia_desenvolvedor.md) | quem vai manter ou contribuir |
+| [Especificação](docs/especificacao.md) | requisitos originais |
+
+## Experimente
+
+```bash
+docker compose up -d --build
+docker compose exec app ods admin criar      # seu usuário administrador
+docker compose exec app ods demo carregar    # dados de demonstração anonimizados
+```
+
+Abra <http://localhost:8501>.
 
 ## Estrutura
 
