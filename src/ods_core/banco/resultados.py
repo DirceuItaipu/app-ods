@@ -289,6 +289,9 @@ def artefatos_classificacao(c) -> dict:
         if c.grupo_das_categorias is None
         else {str(k): int(v) for k, v in c.grupo_das_categorias.items()},
         "dendrograma": None if c.arvore is None else c.arvore.matriz_ligacao(c.pesos).tolist(),
+        "folhas": None
+        if c.arvore is None
+        else [str(c.ca.linhas.index[i]) for i in (c.arvore.ordem or range(c.arvore.n))],
     }
 
 

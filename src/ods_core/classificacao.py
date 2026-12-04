@@ -97,8 +97,48 @@ def dimensoes_para_clusterizar(autovalores: np.ndarray, desejadas: int, tol: flo
 
 def classificar(respostas_meta: pd.Series, parametros: Parametros | None = None) -> Classificacao:
     """Classifica uma resposta (meta → categoria) já validada e significativa."""
+    return classificar_tabela(
+        tabela_contingencia(respostas_meta),
+        escore_ordinal(respostas_meta),
+        respostas_meta.to_json(),
+        parametros,
+    )
+
+
+def classificar_tabela(
+    contagens: pd.DataFrame,
+    escores: pd.DataFrame,
+    chave_semente: str,
+    parametros: Parametros | None = None,
+) -> Classificacao:
+    """Classifica uma tabela ODS × categoria (resposta de um programa ou agregação).
+
+    ``escores``: escore ordinal por ODS (colunas ``escore_medio`` e ``escore_maximo``).
+    ``chave_semente``: texto estável que identifica a tabela (reprodutibilidade).
+    """
     p = parametros or Parametros()
-    contagens = tabela_contingencia(respostas_meta)
+    contagens = contagens.reindex(columns=list(CATEGORIAS), fill_value=0)
+    presentes = [c for c in CATEGORIAS if contagens[c].sum() > 0]
+    if len(presentes) == 1:
+        # Uma só categoria em toda a tabela: não há ANACOR possível nem necessária.
+        rotulos = pd.DataFrame(
+            {"grupo": None, "categoria": presentes[0], "regra": "categoria_unica"},
+            index=contagens.index,
+        )
+        rotulos.index.name = "ods"
+        rotulos["rotulo"] = rotulos["categoria"].map(rotulo_final)
+        rotulos = rotulos.join(escores)
+        rotulos["alerta"] = None
+        vazio = pd.DataFrame(index=contagens.index)
+        ca_vazio = ResultadoCA(
+            contagens,
+            np.array([]),
+            vazio,
+            pd.DataFrame(index=presentes),
+            pd.Series(dtype=float),
+            pd.Series(dtype=float),
+        )
+        return Classificacao(contagens, vazio, ca_vazio, rotulos, dimensoes_clusterizacao=0)
     tabela = preparar_tabela(contagens, p.anacor_proporcoes)
     ca_mapa = anacor(tabela, p.anacor_dimensoes)  # mapa perceptual (2D)
     dimensoes = dimensoes_para_clusterizar(ca_mapa.autovalores, p.anacor_dimensoes)
@@ -133,12 +173,18 @@ def classificar(respostas_meta: pd.Series, parametros: Parametros | None = None)
     else:
         pesos = tabela.sum(axis=1).to_numpy()
         gerador = np.random.default_rng(
-            np.random.SeedSequence([p.semente, zlib.crc32(respostas_meta.to_json().encode())])
+            np.random.SeedSequence([p.semente, zlib.crc32(chave_semente.encode())])
         )
         k, escolha = escolher_k(
-            coord_l, pesos, p.k_min, p.k_max, p.criterio_k, p.kmeans_iter_max,
-            p.gap_referencias, gerador,
-        )  # fmt: skip
+            coord_l,
+            pesos,
+            p.k_min,
+            p.k_max,
+            p.criterio_k,
+            p.kmeans_iter_max,
+            p.gap_referencias,
+            gerador,
+        )
         grupos, centros, arvore = particionar(coord_l, pesos, k, p.kmeans_iter_max)
         # Categoria → grupo de centróide mais próximo
         d = ((coord_c[:, None, :] - centros[None, :, :]) ** 2).sum(axis=2)
@@ -165,7 +211,7 @@ def classificar(respostas_meta: pd.Series, parametros: Parametros | None = None)
 
     rotulos = pd.DataFrame(linhas).set_index("ods")
     rotulos["rotulo"] = rotulos["categoria"].map(rotulo_final)
-    rotulos = rotulos.join(escore_ordinal(respostas_meta))
+    rotulos = rotulos.join(escores)
     rotulos["alerta"] = [
         _alerta_escore(c, m, x)
         for c, m, x in zip(

@@ -152,6 +152,7 @@ def test_permissoes_por_perfil(cenario):
     assert pode(admin, "processar") and pode(admin, "responder")
     assert pode(ana, "responder") and not pode(ana, "processar")
     assert pode(leitor, "ver_resultados") and not pode(leitor, "ver_andamento")
+    assert pode(ana, "ver_resultados")  # o gestor vê só os próprios resultados (filtro na tela)
     with pytest.raises(ErroAcesso):
         exigir(leitor, "responder")
     ana.ativo = False

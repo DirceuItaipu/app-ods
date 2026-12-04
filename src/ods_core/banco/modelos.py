@@ -161,6 +161,10 @@ class Ciclo(Base):
     parametros: Mapped[dict] = mapped_column(JSON, default=dict)
     ref_versao_id: Mapped[int | None] = mapped_column(ForeignKey("ref_versao.id"))
     prazo_coleta: Mapped[date | None] = mapped_column(Date)
+    #: Processamento cujos resultados foram publicados (visíveis a gerência, leitores e gestores).
+    processamento_publicado_id: Mapped[int | None] = mapped_column(
+        ForeignKey("processamento.id", use_alter=True, name="fk_ciclo_publicado")
+    )
     criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=agora)
     unidades: Mapped[list[Unidade]] = relationship(back_populates="ciclo")
     programas: Mapped[list[Programa]] = relationship(back_populates="ciclo")
@@ -340,14 +344,27 @@ class ResultadoPrograma(Base):
 
 
 class ResultadoUnidade(Base):
+    """Rótulo agregado de uma unidade da hierarquia (ou da organização: ``unidade_id`` nulo).
+
+    ``metodo``: ``rotulos_filhos`` (padrão, §6.8) ou ``respostas`` (alternativo).
+    """
+
     __tablename__ = "resultado_unidade"
-    processamento_id: Mapped[int] = mapped_column(ForeignKey("processamento.id"), primary_key=True)
-    unidade_id: Mapped[int] = mapped_column(ForeignKey("unidade.id"), primary_key=True)
-    ods: Mapped[int] = mapped_column(Integer, primary_key=True)
-    metodo: Mapped[str] = mapped_column(String(30), primary_key=True)
+    __table_args__ = (UniqueConstraint("processamento_id", "unidade_id", "ods", "metodo"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    processamento_id: Mapped[int] = mapped_column(ForeignKey("processamento.id"))
+    unidade_id: Mapped[int | None] = mapped_column(ForeignKey("unidade.id"))
+    ods: Mapped[int] = mapped_column(Integer)
+    metodo: Mapped[str] = mapped_column(String(30))
+    n_filhos: Mapped[int] = mapped_column(Integer)
+    grupo: Mapped[int | None] = mapped_column(Integer)
+    categoria: Mapped[str] = mapped_column(String(20))
     rotulo_auto: Mapped[str] = mapped_column(String(20))
+    regra: Mapped[str] = mapped_column(String(40))
     rotulo_final: Mapped[str | None] = mapped_column(String(20))
     justificativa: Mapped[str | None] = mapped_column(Text)
+    revisado_por: Mapped[int | None] = mapped_column(ForeignKey("usuario.id"))
+    revisado_em: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Artefato(Base):

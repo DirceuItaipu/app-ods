@@ -10,9 +10,11 @@ from ods_app.paginas import (
     entrar,
     importar,
     links,
+    painel,
     pendencias,
     processar,
     questionario,
+    revisao,
     usuarios,
 )
 from ods_core import __version__
@@ -43,6 +45,10 @@ else:
         grupos.setdefault("Coleta", []).append(
             st.Page(andamento.pagina, title="Andamento", icon="📊", url_path="andamento")
         )
+    if pode(usuario, "ver_resultados"):
+        grupos.setdefault("Resultados", []).append(
+            st.Page(painel.pagina, title="Painel de resultados", icon="📈", url_path="painel")
+        )
     if pode(usuario, "gerenciar_ciclo") and not via_link:
         grupos["Administração"] = [
             st.Page(ciclos.pagina, title="Ciclos e cadastros", icon="🗂️", url_path="ciclos"),
@@ -50,6 +56,7 @@ else:
             st.Page(importar.pagina, title="Importar respostas", icon="📥", url_path="importar"),
             st.Page(processar.pagina, title="Processar", icon="⚙️", url_path="processar"),
             st.Page(pendencias.pagina, title="Pendências", icon="⚠️", url_path="pendencias"),
+            st.Page(revisao.pagina, title="Revisão e publicação", icon="✅", url_path="revisao"),
             st.Page(usuarios.pagina, title="Usuários", icon="👥", url_path="usuarios"),
         ]
     if not via_link:

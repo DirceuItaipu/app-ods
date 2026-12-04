@@ -42,7 +42,7 @@ PERMISSOES: dict[str, set[str]] = {
     "resolver_pendencias": {"administrador"},
     "revisar": {"administrador"},
     "ver_andamento": {"administrador", "gerencia"},
-    "ver_resultados": {"administrador", "gerencia", "leitor"},
+    "ver_resultados": {"administrador", "gerencia", "leitor", "gestor"},  # gestor: só os seus
     "responder": {"administrador", "gestor"},
 }
 

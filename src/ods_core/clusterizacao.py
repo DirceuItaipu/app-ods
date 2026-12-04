@@ -34,13 +34,22 @@ class Arvore:
 
     n: int
     fusoes: list[tuple[int, int, float]]
+    #: Posição original de cada ponto da árvore (a agregação usa os pontos ordenados
+    #: pela 1ª coordenada, como o HCPC). ``None`` = mesma ordem da entrada.
+    ordem: list[int] | None = None
 
     @property
     def alturas(self) -> np.ndarray:
         return np.array([h for _, _, h in self.fusoes])
 
     def matriz_ligacao(self, pesos: np.ndarray) -> np.ndarray:
-        """Formato do ``scipy.cluster.hierarchy`` (para desenhar o dendrograma)."""
+        """Formato do ``scipy.cluster.hierarchy`` (para desenhar o dendrograma).
+
+        ``pesos`` na ordem ORIGINAL dos pontos; as folhas seguem ``self.ordem``.
+        """
+        pesos = np.asarray(pesos, dtype=float)
+        if self.ordem is not None:
+            pesos = pesos[self.ordem]
         tamanho = {i: float(p) for i, p in enumerate(pesos)}
         linhas = []
         for i, (a, b, h) in enumerate(self.fusoes):
@@ -307,6 +316,7 @@ def particionar(x, pesos, k: int, iter_max: int = 10):
     x = np.asarray(x, dtype=float)
     ordem = np.argsort(x[:, 0], kind="stable")
     arvore = ward_ponderado(x[ordem], np.asarray(pesos, dtype=float)[ordem])
+    arvore.ordem = ordem.tolist()
     # O HCPC também passa os pontos já ordenados ao k-means (Hartigan-Wong depende da ordem).
     grupos_ord, centros = kmeans_consolidar(x[ordem], arvore.cortar(k), iter_max)
     grupos = np.empty(len(x), dtype=int)
