@@ -19,6 +19,25 @@ significância, classificação automática, revisão, agregação por nível hi
 | `tests/` | Testes automáticos |
 | `docs/` | Documentação e especificação |
 
+## Como rodar (Docker)
+
+Requer o [Docker Desktop](https://www.docker.com/products/docker-desktop/) aberto.
+
+```bash
+docker compose up -d --build   # constrói e liga o app
+```
+
+Acesse <http://localhost:8501>. Para desligar: `docker compose down`.
+
+## Como desenvolver
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e ".[app,dev]"
+.venv/bin/pytest          # testes
+.venv/bin/ruff check .    # lint
+```
+
 ## Licença
 
 - Código: [GNU AGPL v3](LICENSE).

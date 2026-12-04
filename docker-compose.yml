@@ -1,0 +1,13 @@
+# Sobe o App ODS com um único comando:  docker compose up -d
+# Acesse em http://localhost:8501   ·   Para parar:  docker compose down
+#
+# O PostgreSQL opcional (§7.1) será adicionado aqui na fase 3.
+
+services:
+  app:
+    build: .
+    image: app-ods:dev
+    # 127.0.0.1 = acessível só neste computador (em produção, ficará atrás de proxy HTTPS)
+    ports:
+      - "127.0.0.1:8501:8501"
+    restart: unless-stopped

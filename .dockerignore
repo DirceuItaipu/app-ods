@@ -1,0 +1,28 @@
+# O Docker só copia para a imagem o que NÃO estiver listado aqui.
+
+# DADOS REAIS — nunca entram na imagem
+dados_privados/
+*.xlsx
+*.xls
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+
+# Desnecessários na imagem
+.git/
+.github/
+.venv/
+venv/
+tests/
+docs/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+Dockerfile
+docker-compose.yml
