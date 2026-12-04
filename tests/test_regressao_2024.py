@@ -7,13 +7,15 @@ mantenedor: no GitHub (CI) a pasta não existe e os testes são pulados.
 from collections import Counter
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from ods_core.constantes import NAO_SE_APLICA, normalizar_categoria
-from ods_core.leitura import ler_export_cognito
+from ods_core.leitura import ler_export_cognito, separar_programa
 from ods_core.limpeza import limpar
 from ods_core.metas import METAS_POR_ODS, ods_da_meta
 from ods_core.parametros import Parametros
+from ods_core.pipeline import EXCLUIDO, INCLUIDO, processar
 from ods_core.significancia import testar_respostas
 
 ARQUIVO = (
@@ -91,6 +93,55 @@ def test_significancia_92_respostas(coleta):
     assert (assintotico != tabela["significativo"]).sum() <= 1
 
 
-@pytest.mark.skip(reason="aguardando a lista oficial de programas publicados/excluídos em 2024")
-def test_publicados_69_excluidos_14():
-    """§9.1: reproduzir a exclusão dos 14 não significativos e a inclusão dos 69 publicados."""
+# --- §9.1 / §9.3: comparação com a tabela publicada (ods programas) --------------
+#
+# A publicação de 2024 inclui decisões manuais do início da metodologia (programas
+# multirrespondentes publicados com uma linha por gestor). Por isso ela é referência
+# para divergências, não gabarito: comparamos só os programas que o app decide.
+
+PUBLICADOS = ARQUIVO.parent / "publicados_2023_2024.csv"
+
+
+@pytest.fixture(scope="module")
+def resultado(coleta):
+    return processar(coleta)
+
+
+@pytest.fixture(scope="module")
+def codigos_publicados_2024():
+    if not PUBLICADOS.exists():
+        pytest.skip("tabela publicada ausente")
+    p = pd.read_csv(PUBLICADOS, sep=";", dtype=str)
+    p = p[p["Ano"] == "2024"]
+    return {separar_programa(t)[0] for t in p["Programa"]} - {None}
+
+
+def test_inclusao_coincide_com_publicacao(resultado, codigos_publicados_2024):
+    """Todo programa incluído pelo app foi publicado e todo excluído não foi."""
+    prog = resultado.programas
+    decididos = prog[prog["situacao"].isin([INCLUIDO, EXCLUIDO])]
+    assert len(decididos) == 69
+    publicado = decididos.index.isin(list(codigos_publicados_2024))
+    incluido = (decididos["situacao"] == INCLUIDO).to_numpy()
+    assert (publicado == incluido).all()
+    assert incluido.sum() == 56
+
+
+def test_14_exclusoes(resultado):
+    """13 programas decididos + 1 de código truncado (pendência de código) não significativos."""
+    prog = resultado.programas
+    resp = resultado.limpeza.respostas
+    pendentes_codigo = resp.index[resp["situacao"] == "pendente"]
+    teste, _ = testar_respostas(resultado.limpeza.itens.loc[pendentes_codigo])
+    assert (prog["situacao"] == EXCLUIDO).sum() == 13
+    assert (~teste["significativo"]).sum() == 1
+    assert (prog["situacao"] == EXCLUIDO).sum() + (~teste["significativo"]).sum() == 14
+
+
+def test_multirrespondentes_ficam_pendentes_mas_foram_publicados(
+    resultado, codigos_publicados_2024
+):
+    """Divergência esperada (§13): publicados em 2024 sem a regra padronizada."""
+    pendentes = resultado.programas.index[resultado.programas["situacao"] == "pendente"]
+    assert len(pendentes) == 8
+    assert all(c in codigos_publicados_2024 for c in pendentes)
