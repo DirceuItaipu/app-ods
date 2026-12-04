@@ -1,0 +1,46 @@
+# ============================================================
+# DADOS REAIS — NUNCA ENVIAR AO GITHUB
+# ============================================================
+dados_privados/
+# Proteção extra: planilhas e bancos fora de pastas de teste/demonstração
+*.xlsx
+*.xls
+*.csv
+!tests/fixtures/**/*.csv
+!tests/fixtures/**/*.xlsx
+!demo/**/*.csv
+!demo/**/*.xlsx
+
+# Bancos de dados locais (SQLite)
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# macOS / editores
+.DS_Store
+.vscode/
+.idea/
