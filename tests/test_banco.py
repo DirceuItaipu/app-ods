@@ -330,3 +330,20 @@ def test_base_padrao_distribuida_com_o_app(s):
     assert tipos["2.5"] == tipos["5.b"] == "desdobrada"
     assert tipos["8.a"] == tipos["17.2"] == tipos["17.8"] == "somente_global"
     assert all(m.texto_exibido for m in metas)
+
+
+def test_criterios_padrao_cobrem_a_base(s, org):
+    """Critérios de fábrica: 4 níveis para cada uma das 179 metas, sem "Alta" repetido."""
+    from ods_core.banco.referencia import importar_criterios_padrao
+    from ods_core.referencia import base_padrao, criterios_padrao
+
+    df = pd.read_csv(criterios_padrao(), dtype=str)
+    metas_base = set(pd.read_csv(base_padrao() / "metas.csv", dtype=str)["codigo"])
+    assert set(df["meta"]) == metas_base
+    assert not df[["Alta", "Média", "Baixa", "Não se Aplica"]].isna().any().any()
+    assert not df["Alta"].duplicated().any()
+    assert "objetivo?n=18" in df.set_index("meta").at["18.1", "Alta"]
+    assert importar_criterios_padrao(s, org) == 179 * 4
+    ciclo = criar_ciclo(s, org, 2025)
+    n = s.scalar(select(func.count()).where(CriterioNivel.ciclo_id == ciclo.id))
+    assert n == 179 * 4

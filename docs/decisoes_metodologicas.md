@@ -33,6 +33,7 @@ refletida no código e nos testes.
 | M13 | 04/12/2026 | **Uma pergunta por meta global** (chave = código global). Metas nacionais desdobradas (2.5 → 2.5N1 e 2.5N2; 5.b → 5.bN1 a 5.bN3) aparecem juntas no item da meta global. Mantém as 169 metas dos ODS 1–17 comparáveis com 2023/2024. |
 | M14 | 04/12/2026 | Metas globais **sem adaptação nacional** (8.a, 17.2, 17.8) entram com o texto global e a nota "Meta global sem adaptação nacional". |
 | M15 | 04/12/2026 | ODS 18: as 10 metas nacionais (18.1–18.10) entram com o próprio código. Total do questionário: 179 itens. Indicador ODS Brasil extraído da API pública da plataforma (`objetivo/MetadadosAPIMeta`), com data de extração registrada na versão. |
+| M16 | 04/12/2026 | **Critérios padrão de fábrica** = textos do formulário 2024 (169 metas × 4 níveis, extraídos do formulário público por leitura, sem envio), com as correções da §5.1: "Alta" reescrito para 4.a, 4.b, 8.4, 12.2, 15.7, 15.c, 17.9 e 17.10 (antes idênticos em pares; quando o indicador oficial é o mesmo, o texto distingue o foco de cada meta); 11.c passa a citar o indicador 11.c.1; links apontam para a página de cada objetivo. ODS 18: "Alta" novo citando os dois primeiros indicadores de cada meta; Média, Baixa e Não se Aplica genéricos. O título da meta 1.4 vem da base ODS Brasil (o erro era do formulário). Revisado e aprovado pelo mantenedor. |
 
 ## Resultados de referência (ciclo 2024)
 

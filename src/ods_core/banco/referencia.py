@@ -191,3 +191,10 @@ def importar_criterios(
         textos=n,
     )
     return n
+
+
+def importar_criterios_padrao(s: Session, org: Organizacao, usuario_id: int | None = None) -> int:
+    """Carrega na organização os critérios padrão de fábrica distribuídos com o app."""
+    from ods_core.referencia import criterios_padrao
+
+    return importar_criterios(s, org, criterios_padrao(), usuario_id=usuario_id)
