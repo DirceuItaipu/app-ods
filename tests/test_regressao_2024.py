@@ -145,3 +145,33 @@ def test_multirrespondentes_ficam_pendentes_mas_foram_publicados(
     pendentes = resultado.programas.index[resultado.programas["situacao"] == "pendente"]
     assert len(pendentes) == 8
     assert all(c in codigos_publicados_2024 for c in pendentes)
+
+
+# --- §9.3: rótulos automáticos × rótulos publicados ------------------------------
+
+_NORMALIZA = {"alta": "Alta", "media": "Média", "baixa": "Baixa", "nao aderente": "Não aderente"}
+
+
+@pytest.fixture(scope="module")
+def rotulos_publicados_2024():
+    from ods_core.constantes import chave_texto
+
+    if not PUBLICADOS.exists():
+        pytest.skip("tabela publicada ausente")
+    p = pd.read_csv(PUBLICADOS, sep=";", dtype=str)
+    p = p[p["Ano"] == "2024"].copy()
+    p["codigo"] = [separar_programa(t)[0] for t in p["Programa"]]
+    # Programas publicados com mais de uma linha (um por gestor) não entram (§13).
+    p = p[p["codigo"].notna() & ~p["codigo"].duplicated(keep=False)].set_index("codigo")
+    rot = p[[f"Objetivo {i}" for i in range(1, 18)]].map(lambda v: _NORMALIZA[chave_texto(v)])
+    rot.columns = range(1, 18)
+    return rot.stack().rename("publicado")
+
+
+def test_rotulos_automaticos_concordam_com_publicados(resultado, rotulos_publicados_2024):
+    """Esperado < 100%: os rótulos de 2024 tiveram decisões manuais (§9.3)."""
+    auto = resultado.rotulos.set_index(["codigo", "ods"])["rotulo"]
+    juntos = pd.concat([auto, rotulos_publicados_2024], axis=1, join="inner")
+    assert juntos.index.get_level_values(0).nunique() == 55
+    concordancia = (juntos["rotulo"] == juntos["publicado"]).mean()
+    assert concordancia >= 0.90, f"concordância caiu para {concordancia:.1%}"

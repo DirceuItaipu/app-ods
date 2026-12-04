@@ -1,0 +1,39 @@
+# Decisões metodológicas
+
+Registro das decisões tomadas durante a implementação que detalham ou complementam a
+[especificação](especificacao.md). Cada uma vale a partir da data indicada e está
+refletida no código e nos testes.
+
+## Fase 1 — limpeza, concordância e significância
+
+| # | Data | Decisão |
+|---|---|---|
+| M1 | 04/12/2026 | Envios duplicados do mesmo gestor são resolvidos **antes** da regra 100% "Não se Aplica": vale o envio mais recente, mesmo que um envio anterior fosse 100% NA. |
+| M2 | 04/12/2026 | Concordância exatamente igual ao corte é aceita (tolerância de 10⁻⁹ para arredondamento). |
+| M3 | 04/12/2026 | Sem gestor efetivo cadastrado, programa multirrespondente fica **pendente** (não há escolha automática de respondente). |
+| M4 | 04/12/2026 | Monte Carlo: tabelas aleatórias com as margens fixas (como o `chisq.test(simulate.p.value = TRUE)` do R), p = (1 + nº de estatísticas ≥ observada) / (B + 1), semente derivada da semente do ciclo e do identificador da resposta — o resultado de uma resposta não depende das demais. Com B = 10.000, a resposta limítrofe de 2024 (p ≈ 0,047) é estável; com B = 2.000 (padrão do R) ela muda de lado em ~12% das sementes. |
+
+## Fase 2 — ANACOR, clusterização e rótulo
+
+| # | Data | Decisão |
+|---|---|---|
+| M5 | 04/12/2026 | A clusterização usa as **2 primeiras dimensões** da ANACOR (como o script por programa). |
+| M6 | 04/12/2026 | Só os ODS (linhas) são agrupados, como no HCPC. Cada **categoria pertence ao grupo de centróide mais próximo** no mapa perceptual; daí seguem as regras da §6.6.5 (1 categoria → ela; 2+ → a mais frequente no programa; nenhuma → a categoria mais próxima do centróide). |
+| M7 | 04/12/2026 | Empate de frequência entre categorias do mesmo grupo → a mais próxima do centróide; persistindo, a ordem Alta, Média, Baixa, Não se Aplica. |
+| M8 | 04/12/2026 | Uma só dimensão (2 categorias): o ODS recebe a categoria do mesmo lado do eixo; coordenada zero → a mais frequente. |
+| M9 | 04/12/2026 | Reprodução do HCPC: Ward com pesos = total da linha, pontos ordenados pela 1ª coordenada, consolidação por **k-means de Hartigan-Wong** (o padrão do R) sem pesos, até 10 iterações, grupos numerados pela 1ª coordenada do centro. Paridade verificada contra o FactoMineR 2.12 (coordenadas, autovalores e grupos idênticos). |
+| M10 | 04/12/2026 | Escore ordinal (validação, não decide): alerta quando o rótulo fica acima da maior resposta dada ao ODS ou abaixo da média do ODS arredondada para baixo. |
+
+## Resultados de referência (ciclo 2024)
+
+- Inclusão/exclusão: 69 de 69 programas decididos coincidem com a publicação; 14 exclusões por não significância.
+- Rótulos automáticos × publicados (55 programas, 935 células programa × ODS):
+
+| Configuração | Concordância | Diferença ≤ 1 nível |
+|---|---|---|
+| proporções + silhueta | 90,7% | 97,1% |
+| proporções + inércia (critério do HCPC) | 91,4% | 97,0% |
+| proporções + gap | 91,1% | 97,6% |
+| contagens + silhueta | 92,1% | 98,4% |
+| contagens + inércia (mais próximo do método original) | 92,8% | 98,3% |
+| escore ordinal (média arredondada), para comparação | 79,3% | — |

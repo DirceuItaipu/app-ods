@@ -1,17 +1,18 @@
-"""Encadeia as etapas da fase 1: limpeza → concordância → significância."""
+"""Encadeia as etapas: limpeza → concordância → significância → classificação."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import pandas as pd
 
 from ods_core import __version__
 from ods_core.cadastro import Cadastro
+from ods_core.classificacao import Classificacao, classificar
 from ods_core.concordancia import ResultadoConcordancia, avaliar_concordancia
 from ods_core.leitura import Coleta
 from ods_core.limpeza import ResultadoLimpeza, limpar
-from ods_core.ocorrencias import para_dataframe
+from ods_core.ocorrencias import Ocorrencia, para_dataframe
 from ods_core.parametros import Parametros
 from ods_core.significancia import testar_respostas
 
@@ -31,6 +32,21 @@ class ResultadoFase1:
     ocorrencias: pd.DataFrame
     #: Parâmetros e versão gravados junto com o resultado (§7.3).
     registro: dict
+    #: Classificação de cada programa incluído (artefatos completos).
+    classificacoes: dict[str, Classificacao] = field(default_factory=dict)
+
+    @property
+    def rotulos(self) -> pd.DataFrame:
+        """Uma linha por (programa, ODS): rótulo automático, regra e alerta."""
+        partes = [
+            c.rotulos.reset_index().assign(codigo=codigo)
+            for codigo, c in self.classificacoes.items()
+        ]
+        if not partes:
+            return pd.DataFrame()
+        colunas = ["codigo", "ods", "grupo", "categoria", "rotulo", "regra",
+                   "escore_medio", "escore_maximo", "alerta"]  # fmt: skip
+        return pd.concat(partes, ignore_index=True)[colunas]
 
 
 def processar(
@@ -39,6 +55,7 @@ def processar(
     parametros: Parametros | None = None,
     correcoes_programa: dict[str, str] | None = None,
     excecoes: dict[str, str] | None = None,
+    classificar_programas: bool = True,
 ) -> ResultadoFase1:
     parametros = parametros or Parametros()
     limpeza = limpar(coleta, cadastro, parametros, correcoes_programa)
@@ -69,6 +86,21 @@ def processar(
     escolhidas = set(programas["resposta_escolhida"].dropna()) if not programas.empty else set()
     log_sig = [o for o in log_sig if o.tipo != "exclusao" or o.resposta_id in escolhidas]
 
-    ocorrencias = para_dataframe(limpeza.ocorrencias + concordancia.ocorrencias + log_sig)
+    classificacoes: dict[str, Classificacao] = {}
+    log_cla: list[Ocorrencia] = []
+    if classificar_programas and not programas.empty:
+        for codigo, linha in programas[programas["situacao"] == INCLUIDO].iterrows():
+            rid = linha["resposta_escolhida"]
+            c = classificar(limpeza.itens.loc[rid], parametros)
+            classificacoes[codigo] = c
+            for ods, alerta in c.rotulos["alerta"].dropna().items():
+                log_cla.append(
+                    Ocorrencia("classificacao", "escore_ordinal", "alerta",
+                               f"ODS {ods}: {alerta}", rid, codigo)
+                )  # fmt: skip
+
+    ocorrencias = para_dataframe(limpeza.ocorrencias + concordancia.ocorrencias + log_sig + log_cla)
     registro = {"versao_app": __version__, "parametros": parametros.como_dict()}
-    return ResultadoFase1(limpeza, concordancia, significancia, programas, ocorrencias, registro)
+    return ResultadoFase1(
+        limpeza, concordancia, significancia, programas, ocorrencias, registro, classificacoes
+    )

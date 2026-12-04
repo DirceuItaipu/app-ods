@@ -40,6 +40,7 @@ testpaths = ["tests"]
 python_functions = ["test_*"]
 markers = [
     "dados_reais: usa dados_privados/ (só roda no computador do mantenedor)",
+    "r: compara com o R/FactoMineR (pulado se o R não estiver instalado)",
 ]
 
 [tool.ruff]

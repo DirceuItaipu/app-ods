@@ -18,5 +18,20 @@ class Parametros:
     #: Formato de código de programa aceito na importação, quando não há cadastro.
     padrao_codigo_programa: str = r"^\d{9}$"
 
+    # --- ANACOR e clusterização (§6.6) ---
+    #: True = proporções por ODS (cada ODS pesa igual); False = contagens (método original).
+    anacor_proporcoes: bool = True
+    #: Dimensões da ANACOR usadas na clusterização (decisão de 04/12/2026: 2).
+    anacor_dimensoes: int = 2
+    #: Faixa de busca do número de grupos.
+    k_min: int = 3
+    k_max: int = 5
+    #: Critério de escolha de k: "silhueta", "gap" ou "inercia" (o automático do HCPC).
+    criterio_k: str = "silhueta"
+    #: Iterações máximas da consolidação k-means (padrão do HCPC).
+    kmeans_iter_max: int = 10
+    #: Conjuntos de referência da estatística gap.
+    gap_referencias: int = 50
+
     def como_dict(self) -> dict:
         return asdict(self)
