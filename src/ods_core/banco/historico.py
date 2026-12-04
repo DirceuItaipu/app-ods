@@ -62,7 +62,7 @@ DIRETORIAS_POR_PREFIXO = {"RS": "RS"}
 
 
 def _diretoria_da_area(area: str) -> str:
-    """'RS' e 'RS.GB' → RS (pelo prefixo da sigla); as demais áreas → DC."""
+    """'RS' e 'RS.XX' → RS (pelo prefixo da sigla); as demais áreas → DC."""
     return DIRETORIAS_POR_PREFIXO.get(area.split(".")[0], DIRETORIA_PADRAO)
 
 
@@ -127,7 +127,7 @@ def montar_ciclo_historico(
                 continue
             area = str(r["area"]) if isinstance(r["area"], str) and r["area"] else "SEM_AREA"
             if area.split(".")[0] in DIRETORIAS_POR_PREFIXO and area not in areas:
-                # Ex.: 'RS.GB' no formulário da RS — publicado direto na diretoria RS.
+                # Ex.: 'RS.XX' no formulário da RS — publicado direto na diretoria RS.
                 d = _diretoria_da_area(area)
                 if d not in diretorias:
                     diretorias[d] = adicionar_unidade(s, ciclo, d, f"Diretoria {d}", "Diretoria")

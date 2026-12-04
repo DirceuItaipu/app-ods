@@ -44,7 +44,7 @@ def s(tmp_path):
 
 def test_diretoria_pelo_prefixo_da_sigla():
     assert _diretoria_da_area("RS") == "RS"
-    assert _diretoria_da_area("RS.GB") == "RS"
+    assert _diretoria_da_area("RS.XX") == "RS"
     assert _diretoria_da_area("AREA9.CD") == "DC"
 
 
@@ -89,7 +89,7 @@ def test_reprocessamento_guarda_publicado_e_compara(s):
             },
         ]
     )
-    coleta.respostas["area"] = ["AREA1.CD"] * 4 + ["RS.GB"]
+    coleta.respostas["area"] = ["AREA1.CD"] * 4 + ["RS.XX"]
     ciclo = montar_ciclo_historico(s, org, 2024, publicados, coletas=[coleta])
     ciclo.parametros = {**ciclo.parametros, **Parametros(simulacoes_monte_carlo=500).como_dict()}
     codigos = {p.codigo: p for p in ciclo.programas}

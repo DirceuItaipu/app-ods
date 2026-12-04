@@ -20,6 +20,7 @@ significância, classificação automática, revisão, agregação por nível hi
 | [Decisões metodológicas](docs/decisoes_metodologicas.md) | registro de cada decisão de implementação |
 | [Guia do desenvolvedor](docs/guia_desenvolvedor.md) | quem vai manter ou contribuir |
 | [Especificação](docs/especificacao.md) | requisitos originais |
+| [Publicação](docs/publicacao.md) | roteiro do mantenedor para publicar (AGPL) |
 
 ## Experimente
 

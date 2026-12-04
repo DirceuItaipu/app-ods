@@ -49,7 +49,7 @@ refletida no código e nos testes.
 
 | # | Data | Decisão |
 |---|---|---|
-| M22 | 04/12/2026 | Ciclos históricos montados a partir das tabelas publicadas (programas, áreas, diretorias): diretoria → áreas, identificando a diretoria pelo prefixo da sigla ("RS", "RS.GB" → RS; demais → DC); programas que responderam mas não foram publicados (ex.: excluídos) também entram no cadastro; sem código válido → código interno `H<ano><nº>` e associação da resposta pelo nome; programa publicado com várias linhas (um por gestor) fica sem gestor efetivo e, pela regra padronizada, pendente. ODS 18 "não avaliado" (17 ODS). |
+| M22 | 04/12/2026 | Ciclos históricos montados a partir das tabelas publicadas (programas, áreas, diretorias): diretoria → áreas, identificando a diretoria pelo prefixo da sigla ("RS", "RS.XX" → RS; demais → DC); programas que responderam mas não foram publicados (ex.: excluídos) também entram no cadastro; sem código válido → código interno `H<ano><nº>` e associação da resposta pelo nome; programa publicado com várias linhas (um por gestor) fica sem gestor efetivo e, pela regra padronizada, pendente. ODS 18 "não avaliado" (17 ODS). |
 | M23 | 04/12/2026 | O resultado publicado na época é guardado ao lado do reprocessado (`resultado_historico`) e comparado nível a nível. A DC 2023 fica incompleta até o export bruto do Cognito daquele ciclo ser localizado (só há a planilha transposta, sem gestor e datas). |
 
 ## Resultados de referência (reprocessamento)
