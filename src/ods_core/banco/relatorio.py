@@ -13,7 +13,9 @@ from __future__ import annotations
 
 import io
 import shutil
-import subprocess  # nosec B404 - conversão local para PDF com LibreOffice
+
+# Conversão local para PDF com o LibreOffice (executável fixo, sem shell).
+import subprocess  # nosec B404
 import tempfile
 from datetime import date
 from pathlib import Path
@@ -648,7 +650,8 @@ def docx_para_pdf(docx: bytes) -> bytes:
     with tempfile.TemporaryDirectory() as tmp:
         entrada = Path(tmp) / "relatorio.docx"
         entrada.write_bytes(docx)
-        subprocess.run(  # nosec B603 - executável localizado por which; argumentos fixos
+        # Executável localizado por shutil.which; argumentos fixos, sem shell.
+        subprocess.run(  # nosec B603
             [exe, "--headless", "--convert-to", "pdf", "--outdir", tmp, str(entrada)],
             check=True,
             capture_output=True,
