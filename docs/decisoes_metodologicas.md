@@ -26,6 +26,14 @@ refletida no código e nos testes.
 | M12 | 04/12/2026 | Configuração padrão mantida como na especificação: **proporções por ODS + escolha de k pela silhueta**. Motivo: com proporções cada ODS pesa igual, independentemente do número de metas (com contagens o ODS 17, de 19 metas, pesaria quase 4× o ODS 7, de 5). A maior concordância das contagens com 2024 (+2 pontos) reflete continuidade com decisões manuais, não maior acerto. As demais configurações seguem disponíveis por organização. |
 | M10 | 04/12/2026 | Escore ordinal (validação, não decide): alerta quando o rótulo fica acima da maior resposta dada ao ODS ou abaixo da média do ODS arredondada para baixo. |
 
+## Fase 3 — base de referência ODS Brasil
+
+| # | Data | Decisão |
+|---|---|---|
+| M13 | 04/12/2026 | **Uma pergunta por meta global** (chave = código global). Metas nacionais desdobradas (2.5 → 2.5N1 e 2.5N2; 5.b → 5.bN1 a 5.bN3) aparecem juntas no item da meta global. Mantém as 169 metas dos ODS 1–17 comparáveis com 2023/2024. |
+| M14 | 04/12/2026 | Metas globais **sem adaptação nacional** (8.a, 17.2, 17.8) entram com o texto global e a nota "Meta global sem adaptação nacional". |
+| M15 | 04/12/2026 | ODS 18: as 10 metas nacionais (18.1–18.10) entram com o próprio código. Total do questionário: 179 itens. Indicador ODS Brasil extraído da API pública da plataforma (`objetivo/MetadadosAPIMeta`), com data de extração registrada na versão. |
+
 ## Resultados de referência (ciclo 2024)
 
 - Inclusão/exclusão: 69 de 69 programas decididos coincidem com a publicação; 14 exclusões por não significância.
