@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "app-ods"
+version = "0.0.1"
+description = "Avaliação da aderência de programas e ações aos Objetivos de Desenvolvimento Sustentável (ODS)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "AGPL-3.0-or-later"
+authors = [{ name = "Dirceu Machado Jr" }]
+# Bibliotecas do núcleo (pandas, numpy, scipy...) entram na fase 1.
+dependencies = []
+
+[project.optional-dependencies]
+# Interface web
+app = ["streamlit>=1.40"]
+# Ferramentas de desenvolvimento: testes, lint e segurança
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+    "bandit>=1.8",
+    "pip-audit>=2.7",
+]
+
+[project.scripts]
+ods = "ods_core.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

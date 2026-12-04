@@ -1,0 +1,25 @@
+# App ODS — Aderência de Programas aos ODS
+
+Aplicativo web, gratuito e de código aberto, para avaliar a aderência de programas e ações
+de empresas e instituições aos **Objetivos de Desenvolvimento Sustentável (ODS)**.
+
+O app automatiza uma metodologia baseada em aprendizado de máquina não supervisionado
+(análise de correspondência e clusterização), aplicada na Itaipu nos ciclos 2023 e 2024:
+coleta das respostas dos gestores, limpeza, concordância entre respondentes, teste de
+significância, classificação automática, revisão, agregação por nível hierárquico e relatórios.
+
+> **Status:** em desenvolvimento (fase 0 — estrutura do projeto).
+
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| `src/ods_core/` | Núcleo metodológico, independente de interface (também usado pela linha de comando) |
+| `src/ods_app/` | Interface web (Streamlit) |
+| `tests/` | Testes automáticos |
+| `docs/` | Documentação e especificação |
+
+## Licença
+
+- Código: [GNU AGPL v3](LICENSE).
+- Documentação e nota metodológica: CC BY-SA 4.0.
