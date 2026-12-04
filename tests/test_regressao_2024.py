@@ -234,7 +234,7 @@ def test_reprocessamento_2024_concorda_com_o_publicado(tmp_path):
     assert resumo.loc["unidade", "concordancia"] >= 0.70
 
 
-DC_2023 = ARQUIVO.parent / "Questionario_DC_2023.xlsx"
+DC_2023 = ARQUIVO.parent / "QuestionárioDeAderênciaAODSPorProgramas.xlsx"  # export oficial DC 2023
 
 
 def test_reprocessamento_2023_concorda_com_o_publicado(tmp_path):
@@ -258,6 +258,6 @@ def test_reprocessamento_2023_concorda_com_o_publicado(tmp_path):
             ler_publicado(DIRETORIAS),
         )
     resumo = resumo_comparacao(comp).set_index("nivel")
-    assert resumo.loc["programa", "entidades_reprocessadas"] == 58
-    assert resumo.loc["programa", "concordancia"] >= 0.87
-    assert resumo.loc["unidade", "entidades_reprocessadas"] == 10
+    assert resumo.loc["programa", "entidades_reprocessadas"] == 50
+    assert resumo.loc["programa", "concordancia"] >= 0.88
+    assert resumo.loc["unidade", "entidades_reprocessadas"] == 9
