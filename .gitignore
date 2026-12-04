@@ -52,3 +52,6 @@ dados/
 
 # Configuração local do Claude Code (pré-visualização)
 .claude/
+
+# Cópias de segurança do banco (dados reais)
+backups/

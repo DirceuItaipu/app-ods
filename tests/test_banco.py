@@ -353,3 +353,14 @@ def test_processar_ciclo_sem_respostas_da_mensagem_clara(s, org):
     ciclo = criar_ciclo(s, org, 2025)
     with pytest.raises(ValueError, match="Nenhuma resposta enviada"):
         processar_ciclo(s, ciclo)
+
+
+def test_backup_consistente(motor, s, org, tmp_path):
+    from ods_core.banco.sessao import backup
+
+    s.commit()
+    destino = backup(motor, tmp_path / "copias")
+    copia = criar_motor(f"sqlite:///{destino}")
+    with copia.connect() as c:
+        assert c.execute(text("PRAGMA integrity_check")).scalar() == "ok"
+        assert c.execute(text("SELECT nome FROM organizacao")).scalar() == "Organização Fictícia"

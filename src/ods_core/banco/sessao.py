@@ -62,3 +62,29 @@ def migrar(motor: Engine) -> None:
     with motor.begin() as conexao:
         cfg.attributes["connection"] = conexao
         command.upgrade(cfg, "head")
+
+
+def backup(motor: Engine, pasta: str | Path) -> Path:
+    """Cópia consistente do banco SQLite (API de backup do SQLite: segura com o app no ar).
+
+    Para PostgreSQL use ``pg_dump`` (rotina documentada no guia de instalação).
+    """
+    from datetime import datetime
+
+    if motor.dialect.name != "sqlite":
+        raise ValueError("Backup automático só para SQLite; no PostgreSQL use pg_dump.")
+    destino_dir = Path(pasta)
+    destino_dir.mkdir(parents=True, exist_ok=True)
+    destino = destino_dir / f"ods_{datetime.now():%Y-%m-%d_%H%M%S}.db"
+    import sqlite3
+
+    origem = motor.raw_connection()
+    try:
+        alvo = sqlite3.connect(destino)
+        try:
+            origem.driver_connection.backup(alvo)
+        finally:
+            alvo.close()
+    finally:
+        origem.close()
+    return destino

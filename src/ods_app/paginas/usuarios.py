@@ -22,6 +22,12 @@ def pagina() -> None:
     with estado.sessao() as s:
         eu = estado.exigir_pagina(s, "gerenciar_usuarios")
         org = estado.organizacao(s)
+        if org is None:
+            st.error(
+                "Nenhuma organização cadastrada. Crie o administrador com "
+                "`ods admin criar` e recarregue a página."
+            )
+            return
         lista = [
             {
                 "id": u.id,

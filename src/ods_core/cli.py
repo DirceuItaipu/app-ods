@@ -3,6 +3,7 @@
 ods --version
 ods resumo ARQUIVO.xlsx            # processa um export do Cognito e mostra só contagens
 ods banco atualizar                # cria/atualiza as tabelas (ODS_BANCO_URL)
+ods banco backup [PASTA]           # cópia consistente do banco SQLite (padrão: backups/)
 ods referencia importar ORIGEM     # importa a base ODS Brasil (pasta CSV, .xlsx ou "padrao")
 ods admin criar                    # cria um administrador (a senha é digitada, sem eco)
 """
@@ -51,7 +52,8 @@ def main(argv: list[str] | None = None) -> int:
     p_resumo = sub.add_parser("resumo", help="processa um export do Cognito e mostra contagens")
     p_resumo.add_argument("arquivo")
     p_banco = sub.add_parser("banco", help="banco de dados")
-    p_banco.add_argument("acao", choices=["atualizar"])
+    p_banco.add_argument("acao", choices=["atualizar", "backup"])
+    p_banco.add_argument("pasta", nargs="?", default="backups")
     p_ref = sub.add_parser("referencia", help="base de referência ODS Brasil")
     p_ref.add_argument("acao", choices=["importar"])
     p_ref.add_argument("origem", help='pasta CSV, arquivo .xlsx ou "padrao" (base distribuída)')
@@ -64,7 +66,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.comando == "banco":
         from ods_core.banco.sessao import criar_motor, migrar, url_banco
 
-        migrar(criar_motor())
+        motor = criar_motor()
+        migrar(motor)
+        if args.acao == "backup":
+            from ods_core.banco.sessao import backup
+
+            print(f"Backup gravado em {backup(motor, args.pasta)}")
+            return 0
         print(f"Banco atualizado: {url_banco().split('@')[-1]}")
         return 0
     if args.comando == "referencia":

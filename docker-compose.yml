@@ -12,7 +12,14 @@ services:
       - "127.0.0.1:8501:8501"
     environment:
       ODS_BANCO_URL: sqlite:////app/dados/ods.db
-    # O banco fica na pasta dados/ do computador (sobrevive à recriação do contêiner)
     volumes:
-      - ./dados:/app/dados
+      # Banco num volume do Docker (sobrevive à recriação do contêiner). NÃO use uma
+      # pasta do computador aqui: no Docker para Mac/Windows as travas de arquivo do
+      # SQLite (modo WAL) não funcionam entre processos e o banco pode se corromper.
+      - dados_ods:/app/dados
+      # Cópias de segurança: `docker compose exec app ods banco backup`
+      - ./backups:/app/backups
     restart: unless-stopped
+
+volumes:
+  dados_ods:

@@ -41,6 +41,19 @@ Depois, no app: **Ciclos e cadastros** → criar ciclo (a base ODS Brasil e os c
 padrão são carregados automaticamente) → importar o cadastro em Excel → abrir a coleta →
 **Links dos gestores** (gera a lista para enviar pelo e-mail corporativo).
 
+### Onde ficam os dados e como fazer backup
+
+O banco fica no volume do Docker `app-ods_dados_ods` (sobrevive a `docker compose down`
+e à reconstrução da imagem). Para uma cópia de segurança consistente, mesmo com o app no ar:
+
+```bash
+docker compose exec app ods banco backup /app/backups
+```
+
+A cópia aparece na pasta `backups/` do projeto (fora do Git). Não monte uma pasta do
+computador como `/app/dados`: no Docker para Mac/Windows as travas de arquivo do SQLite
+não funcionam entre processos.
+
 ### Demonstração local (dados fictícios)
 
 ```bash
