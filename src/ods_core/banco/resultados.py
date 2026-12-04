@@ -126,8 +126,13 @@ def processar_ciclo(
     usuario_id: int | None = None,
 ) -> tuple[Processamento, ResultadoFase1]:
     """Roda o método sobre as respostas do ciclo e grava tudo (§7.3: parâmetros e versões)."""
+    from ods_core.banco.pendencias import ajustes_do_ciclo
+
     campos = Parametros.__dataclass_fields__
     parametros = Parametros(**{k: v for k, v in ciclo.parametros.items() if k in campos})
+    salvas_corr, salvas_exc = ajustes_do_ciclo(s, ciclo)
+    correcoes_programa = {**salvas_corr, **(correcoes_programa or {})}
+    excecoes = {**salvas_exc, **(excecoes or {})}
     resultado = processar(
         coleta_do_ciclo(s, ciclo),
         cadastro_do_ciclo(s, ciclo),

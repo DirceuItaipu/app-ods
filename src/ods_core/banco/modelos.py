@@ -375,3 +375,26 @@ class Auditoria(Base):
     entidade: Mapped[str | None] = mapped_column(String(60))
     entidade_id: Mapped[str | None] = mapped_column(String(60))
     detalhe: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+# --- Resoluções de pendências (§6.3, §6.4) -----------------------------------
+
+
+class Resolucao(Base):
+    """Decisão do administrador sobre uma pendência; vale para os próximos processamentos.
+
+    tipo: ``correcao_codigo`` (chave = texto do programa no arquivo, valor = código),
+    ``excecao_concordancia`` (chave = código, justificativa obrigatória) ou
+    ``reabertura`` (chave = código: aguarda resposta conjunta dos gestores).
+    """
+
+    __tablename__ = "resolucao"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ciclo_id: Mapped[int] = mapped_column(ForeignKey("ciclo.id"))
+    tipo: Mapped[str] = mapped_column(String(30))
+    chave: Mapped[str] = mapped_column(String(500))
+    valor: Mapped[str | None] = mapped_column(String(100))
+    justificativa: Mapped[str | None] = mapped_column(Text)
+    ativo: Mapped[bool] = mapped_column(Boolean, default=True)
+    usuario_id: Mapped[int | None] = mapped_column(ForeignKey("usuario.id"))
+    criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=agora)
