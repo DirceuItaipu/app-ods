@@ -1,0 +1,78 @@
+# Integração contínua: roda a cada envio (push) e a cada pull request.
+# Resultado em: GitHub → aba "Actions".
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # permite rodar manualmente pela aba Actions
+
+# Só leitura do repositório: o CI não pode alterar nada
+permissions:
+  contents: read
+
+# Se chegar um envio novo, cancela a rodada antiga do mesmo ramo
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualidade:
+    name: Testes e qualidade (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Instalar Python ${{ matrix.python }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+
+      - name: Instalar o projeto e as ferramentas
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[app,dev]"
+
+      - name: Lint (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Testes (pytest)
+        run: pytest -q
+
+      - name: Segurança do código (bandit)
+        run: bandit -q -r src
+
+      - name: Vulnerabilidades das bibliotecas (pip-audit)
+        run: pip-audit --skip-editable
+
+  docker:
+    name: Imagem Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Construir a imagem
+        run: docker build -t app-ods:ci .
+
+      - name: Testar se o app responde
+        run: |
+          docker run -d --name app -p 8501:8501 app-ods:ci
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:8501/_stcore/health && exit 0
+            sleep 2
+          done
+          docker logs app
+          exit 1
