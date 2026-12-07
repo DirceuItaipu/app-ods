@@ -1,0 +1,50 @@
+# Restaura um backup no volume do banco. NÃO faz parte do kustomization: use só quando
+# precisar, com o app PARADO (ver docs/implantacao_kubernetes.md, §7).
+#
+#   1. kubectl -n app-ods scale deploy/app-ods --replicas=0
+#   2. Troque ARQUIVO abaixo pelo nome do backup (ex.: ods_2026-12-07_030000.db)
+#   3. kubectl -n app-ods apply -f deploy/kubernetes/restauracao.yaml
+#   4. kubectl -n app-ods logs -f pod/app-ods-restauracao      (deve terminar com "Restaurado")
+#   5. kubectl -n app-ods delete pod/app-ods-restauracao
+#   6. kubectl -n app-ods scale deploy/app-ods --replicas=1
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app-ods-restauracao
+  namespace: app-ods
+spec:
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+  containers:
+    - name: restaura
+      image: registro.exemplo.org/app-ods:0.1.0   # AJUSTE: a mesma imagem do app
+      env:
+        - name: ARQUIVO
+          value: ARQUIVO.db                        # AJUSTE
+      command: ["/bin/sh", "-c"]
+      args:
+        - |
+          set -e
+          test -f "/app/backups/$ARQUIVO" || { echo "Backup não encontrado: $ARQUIVO"; exit 1; }
+          # guarda o banco atual, por segurança, e remove os arquivos auxiliares do SQLite
+          if [ -f /app/dados/ods.db ]; then
+            cp /app/dados/ods.db "/app/backups/antes_da_restauracao_$(date +%Y-%m-%d_%H%M%S).db"
+          fi
+          rm -f /app/dados/ods.db-wal /app/dados/ods.db-shm
+          cp "/app/backups/$ARQUIVO" /app/dados/ods.db
+          echo "Restaurado: $ARQUIVO"
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: {drop: [ALL]}
+      volumeMounts:
+        - {name: dados, mountPath: /app/dados}
+        - {name: backups, mountPath: /app/backups}
+  volumes:
+    - name: dados
+      persistentVolumeClaim: {claimName: app-ods-dados}
+    - name: backups
+      persistentVolumeClaim: {claimName: app-ods-backups}

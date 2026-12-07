@@ -1,0 +1,23 @@
+# Dois volumes persistentes. IMPORTANTE: disco de BLOCO (ReadWriteOnce), nunca NFS/SMB:
+# o SQLite depende de travas de arquivo que não funcionam em sistemas de arquivos de rede.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-ods-dados
+spec:
+  accessModes: [ReadWriteOnce]
+  # storageClassName: AJUSTE-classe-de-disco-de-bloco
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-ods-backups
+spec:
+  accessModes: [ReadWriteOnce]
+  # storageClassName: AJUSTE-classe-de-disco-de-bloco
+  resources:
+    requests:
+      storage: 10Gi

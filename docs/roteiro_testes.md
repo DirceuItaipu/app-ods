@@ -254,7 +254,7 @@ docker compose -p ods-teste -f docker-compose.teste.yml down
 ```
 
 ```bash
-docker compose -p ods-teste -f docker-compose.teste.yml run --rm -v "$PWD/backups/teste:/origem:ro" app cp /origem/ARQUIVO.db /app/dados/ods.db
+docker compose -p ods-teste -f docker-compose.teste.yml run --rm -v "$PWD/backups/teste:/origem:ro" app sh -c "rm -f /app/dados/ods.db-wal /app/dados/ods.db-shm && cp /origem/ARQUIVO.db /app/dados/ods.db"
 ```
 
 ```bash

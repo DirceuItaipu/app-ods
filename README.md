@@ -19,6 +19,7 @@ USP/ESALQ, 2025): [leia o PDF](https://github.com/DirceuItaipu/app-ods/releases/
 | Documento | Para quem |
 |---|---|
 | [Guia de instalação](docs/guia_instalacao.md) | quem vai instalar (Docker, passo a passo, backup) |
+| [Implantação em Kubernetes](docs/implantacao_kubernetes.md) | equipe de TI que vai hospedar o app no ambiente institucional |
 | [Manual do usuário](docs/manual_usuario.md) | administradores, gerência, gestores e leitores |
 | [Roteiro de testes](docs/roteiro_testes.md) | testar o app de ponta a ponta com dados fictícios (ciclo 2025) |
 | [Nota metodológica](docs/nota_metodologica.md) | quem quer entender o método |

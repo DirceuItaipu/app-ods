@@ -20,7 +20,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # 4. Usuário sem privilégios de administrador (segurança)
-RUN useradd --create-home --uid 1000 ods && mkdir -p /app/dados && chown ods /app/dados
+RUN useradd --create-home --uid 1000 ods && mkdir -p /app/dados /app/backups \
+    && chown ods /app/dados /app/backups
 
 # 5. Copia o código e instala o app com a interface web
 COPY pyproject.toml README.md LICENSE ./

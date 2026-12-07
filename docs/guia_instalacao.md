@@ -75,11 +75,12 @@ O arquivo aparece na pasta `backups/` do projeto. Guarde-o em local seguro (ele 
 dados da organização). Recomendação: um backup antes de cada atualização e um por semana
 durante a coleta.
 
-**Restaurar** um backup:
+**Restaurar** um backup (apaga também os arquivos auxiliares `-wal` e `-shm` do SQLite, que
+pertencem ao banco antigo):
 
 ```bash
 docker compose down
-docker compose run --rm -v "$PWD/backups:/origem:ro" app cp /origem/ARQUIVO.db /app/dados/ods.db
+docker compose run --rm -v "$PWD/backups:/origem:ro" app sh -c "rm -f /app/dados/ods.db-wal /app/dados/ods.db-shm && cp /origem/ARQUIVO.db /app/dados/ods.db"
 docker compose up -d
 ```
 

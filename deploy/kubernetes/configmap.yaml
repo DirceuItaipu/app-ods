@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-ods-config
+data:
+  # Banco SQLite no volume persistente (1 réplica). Para PostgreSQL, ver o guia (§5).
+  ODS_BANCO_URL: sqlite:////app/dados/ods.db
+  # Endereço público: usado nos links individuais dos gestores. AJUSTE.
+  ODS_ENDERECO_APP: https://ods.exemplo.org
+  # Pasta do backup automático feito antes de excluir um ciclo.
+  ODS_PASTA_BACKUP: /app/backups

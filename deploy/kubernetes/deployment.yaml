@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-ods
+  labels: {app: app-ods}
+spec:
+  # SQLite: exatamente 1 réplica, e "Recreate" para nunca haver dois pods no mesmo banco
+  # durante uma atualização.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: app-ods}
+  template:
+    metadata:
+      labels: {app: app-ods}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000      # usuário "ods" da imagem
+        runAsGroup: 1000
+        fsGroup: 1000        # permite gravar nos volumes
+      containers:
+        - name: app
+          image: registro.exemplo.org/app-ods:0.1.0   # AJUSTE: imagem no registro interno
+          ports:
+            - name: http
+              containerPort: 8501
+          envFrom:
+            - configMapRef: {name: app-ods-config}
+          volumeMounts:
+            - {name: dados, mountPath: /app/dados}
+            - {name: backups, mountPath: /app/backups}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          readinessProbe:
+            httpGet: {path: /_stcore/health, port: http}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /_stcore/health, port: http}
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            failureThreshold: 3
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: "2", memory: 2Gi}   # o processamento e o PDF usam mais memória
+        # Backup diário do banco (cópia consistente, segura com o app no ar); guarda 30 dias.
+        # Copie a pasta de backups para fora do cluster pela rotina de backup da empresa.
+        - name: backup-diario
+          image: registro.exemplo.org/app-ods:0.1.0   # AJUSTE: a mesma imagem
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              sleep 600   # deixa o app criar/atualizar o banco antes do primeiro backup
+              while true; do
+                ods banco backup /app/backups \
+                  && find /app/backups -name 'ods_*.db' -mtime +30 -delete
+                sleep 86400
+              done
+          envFrom:
+            - configMapRef: {name: app-ods-config}
+          volumeMounts:
+            - {name: dados, mountPath: /app/dados}
+            - {name: backups, mountPath: /app/backups}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 10m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+      volumes:
+        - name: dados
+          persistentVolumeClaim: {claimName: app-ods-dados}
+        - name: backups
+          persistentVolumeClaim: {claimName: app-ods-backups}

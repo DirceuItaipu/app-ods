@@ -1,0 +1,14 @@
+# Exemplo de implantação do App ODS em Kubernetes (ver docs/implantacao_kubernetes.md).
+# Aplicar tudo:   kubectl apply -k deploy/kubernetes
+# Antes, ajuste: imagem (deployment.yaml), endereço (configmap.yaml e ingress.yaml),
+# classe de armazenamento (volumes.yaml) e classe do Ingress (ingress.yaml).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: app-ods
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - volumes.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml

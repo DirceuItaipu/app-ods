@@ -1,0 +1,26 @@
+# HTTPS com WebSocket (o Streamlit mantém uma conexão WebSocket aberta por usuário).
+# Exemplo para o ingress-nginx; em outro controlador (Traefik, OpenShift Route, F5…), a TI
+# aplica o equivalente: WebSocket liberado e tempo limite longo.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ods
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"   # importação de planilhas Excel
+spec:
+  ingressClassName: nginx            # AJUSTE
+  tls:
+    - hosts: [ods.exemplo.org]       # AJUSTE
+      secretName: app-ods-tls        # certificado HTTPS (criado pela TI)
+  rules:
+    - host: ods.exemplo.org          # AJUSTE
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app-ods
+                port: {name: http}
