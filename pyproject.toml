@@ -44,6 +44,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 "ods_core.banco" = ["migracoes/*.py", "migracoes/*.mako", "migracoes/versions/*.py"]
 "ods_core.referencia" = ["*/*.csv"]
+"ods_app" = ["static/ods/*.png", "static/ods/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -21,3 +21,15 @@ def test_regua_tem_os_18_icones_e_eles_existem():
 
 def test_arquivo_icone_aponta_para_os_estaticos():
     assert marca.arquivo_icone(18) == ESTATICOS / "ods" / "18.png"
+
+
+def test_icones_vao_no_pacote_instalado():
+    """A imagem Docker instala o pacote: sem package-data, os ícones não iriam junto."""
+    import tomllib
+
+    raiz = Path(__file__).parents[1]
+    dados = tomllib.loads((raiz / "pyproject.toml").read_text())
+    padroes = dados["tool"]["setuptools"]["package-data"]["ods_app"]
+    base = raiz / "src" / "ods_app"
+    incluidos = {p for padrao in padroes for p in base.glob(padrao)}
+    assert {marca.arquivo_icone(n) for n in range(1, 19)} <= incluidos
