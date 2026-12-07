@@ -1,6 +1,7 @@
 """Ciclos e cadastros (§4, §6.1)."""
 
 import io
+import os
 import tempfile
 from datetime import date
 from pathlib import Path
@@ -9,6 +10,7 @@ import streamlit as st
 from sqlalchemy import select
 
 from ods_app import estado
+from ods_core.banco.acesso import ErroAcesso
 from ods_core.banco.cadastros import (
     TRANSICOES,
     ErroCadastro,
@@ -17,6 +19,12 @@ from ods_core.banco.cadastros import (
     exportar_cadastro_excel,
     importar_cadastro_excel,
     mudar_estado,
+)
+from ods_core.banco.exclusao import (
+    ErroExclusao,
+    excluir_ciclo,
+    exige_justificativa,
+    resumo_do_ciclo,
 )
 from ods_core.banco.modelos import CriterioPadrao, Programa, RefVersao
 from ods_core.banco.referencia import importar_base_referencia, importar_criterios_padrao
@@ -33,8 +41,60 @@ def _garantir_referencias(s, org, usuario) -> int:
     return versao.id
 
 
+#: Pasta do backup automático feito antes de excluir um ciclo (no Docker: /app/backups).
+PASTA_BACKUP = os.environ.get("ODS_PASTA_BACKUP", "backups")
+
+
+def _excluir(ciclo_id: int, ano: int) -> None:
+    """Seção para apagar o ciclo selecionado (com backup automático antes)."""
+    with estado.sessao() as s:
+        from ods_core.banco.modelos import Ciclo
+
+        c = s.get(Ciclo, ciclo_id)
+        resumo, justificar = resumo_do_ciclo(s, c), exige_justificativa(c)
+    with st.expander(f"🗑️ Excluir o ciclo {ano}"):
+        st.warning(
+            f"Apaga o ciclo {ano} e **tudo** o que pertence a ele: {resumo['programas']} "
+            f"programa(s), {resumo['unidades']} unidade(s), {resumo['respostas']} resposta(s) e "
+            f"{resumo['processamentos']} processamento(s), com resultados, revisões e links. "
+            "Usuários e a base ODS ficam. Antes de apagar, o app faz um **backup** do banco "
+            "(pasta `backups/`), que permite desfazer pela restauração do guia de instalação."
+        )
+        with st.form(f"excluir_{ciclo_id}"):
+            justificativa = st.text_area(
+                "Justificativa"
+                + (" (obrigatória: ciclo publicado)" if justificar else " (opcional)")
+            )
+            digitado = st.text_input(f"Para confirmar, digite o ano do ciclo ({ano})")
+            confirmar = st.form_submit_button("Excluir definitivamente", type="primary")
+        if confirmar:
+            erro = copia = None
+            with estado.sessao() as s:
+                from ods_core.banco.modelos import Ciclo
+
+                try:
+                    r = excluir_ciclo(
+                        s, s.get(Ciclo, ciclo_id), estado.usuario_logado(s), digitado,
+                        justificativa, PASTA_BACKUP,
+                    )  # fmt: skip
+                    copia = r["backup"]
+                except (ErroExclusao, ErroAcesso) as e:
+                    erro = str(e)
+                    s.rollback()
+            if erro:
+                st.error(erro)
+                return
+            st.session_state.pop("ciclo_id", None)
+            st.session_state["aviso_ciclos"] = f"Ciclo {ano} excluído." + (
+                f" Backup: {copia.name}" if copia else ""
+            )
+            st.rerun()
+
+
 def pagina() -> None:
     st.title("Ciclos e cadastros")
+    if aviso := st.session_state.pop("aviso_ciclos", None):
+        st.success(aviso)
     with estado.sessao() as s:
         estado.exigir_pagina(s, "gerenciar_ciclo")
         ciclos = [(c.id, c.ano, c.estado, c.prazo_coleta) for c in estado.ciclos(s)]
@@ -199,3 +259,5 @@ def pagina() -> None:
         st.dataframe(linhas, hide_index=True, use_container_width=True)
     else:
         st.caption("Nenhum programa. Baixe o modelo acima, preencha e importe.")
+    st.divider()
+    _excluir(ciclo.id, ciclo.ano)

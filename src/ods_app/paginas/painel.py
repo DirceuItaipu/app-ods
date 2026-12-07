@@ -30,10 +30,21 @@ SITUACAO = {
 }
 
 
+#: Tamanho máximo do nome no eixo do mapa (o nome completo aparece ao passar o mouse).
+NOME_MAXIMO = 50
+
+
+def encurtar(texto: str, limite: int = NOME_MAXIMO) -> str:
+    texto = " ".join(str(texto).split())
+    return texto if len(texto) <= limite else texto[: limite - 1].rstrip() + "…"
+
+
 def _matriz(df: pd.DataFrame, linhas: str, titulo: str) -> go.Figure:
-    """Mapa rótulo × ODS (cores fixas por rótulo)."""
+    """Mapa rótulo × ODS (cores fixas por rótulo). Nomes longos são encurtados no eixo."""
     largo = df.pivot(index=linhas, columns="ods", values="rotulo")
     z = largo.map(lambda r: ORDEM.index(r) if r in ORDEM else None)
+    nomes = [str(n) for n in largo.index]
+    posicoes = list(range(len(nomes)))  # posições, para nomes encurtados iguais não se fundirem
     escala = []
     for i, r in enumerate(ORDEM):
         escala += [(i / 4, CORES[r]), ((i + 1) / 4, CORES[r])]
@@ -41,9 +52,10 @@ def _matriz(df: pd.DataFrame, linhas: str, titulo: str) -> go.Figure:
         go.Heatmap(
             z=z.to_numpy(),
             x=[f"ODS {c}" for c in largo.columns],
-            y=list(largo.index),
+            y=posicoes,
             text=largo.to_numpy(),
-            hovertemplate="%{y} · %{x}: %{text}<extra></extra>",
+            customdata=[[n] * largo.shape[1] for n in nomes],
+            hovertemplate="%{customdata} · %{x}: %{text}<extra></extra>",
             colorscale=escala,
             zmin=-0.5,
             zmax=3.5,
@@ -55,7 +67,12 @@ def _matriz(df: pd.DataFrame, linhas: str, titulo: str) -> go.Figure:
     fig.update_layout(
         title=titulo,
         height=max(260, 26 * len(largo) + 120),
-        yaxis={"autorange": "reversed"},
+        yaxis={
+            "autorange": "reversed",
+            "tickmode": "array",
+            "tickvals": posicoes,
+            "ticktext": [encurtar(n) for n in nomes],
+        },
         margin={"l": 10, "r": 10, "t": 50, "b": 10},
     )
     return fig

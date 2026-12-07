@@ -276,6 +276,26 @@ No app **real** (<http://localhost:8501>), **sem alterar nada**:
 
 ---
 
+## Bloco 13 — Correções de 07/12/2026 (reteste)
+
+Antes, atualize os dois apps: rode `docker compose up -d --build`, que reconstrói a imagem
+e reinicia o app real. Depois reinicie o de teste:
+
+```bash
+docker compose -p ods-teste -f docker-compose.teste.yml up -d --force-recreate
+```
+
+| # | Ação | Esperado | ✅/❌ |
+|---|---|---|---|
+| 13.1 | Link do Gestor 04: abrir o 990000004, trocar para o 990000012, voltar para o 990000004 | As respostas continuam na tela e a barra mostra o número certo (erro 1 corrigido) | |
+| 13.2 | App real, ciclo 2024 → **Painel → Programas** | Nomes longos cortados com "…" e o nome completo ao passar o mouse; o gráfico não fica espremido | |
+| 13.3 | Ambiente de teste → **Ciclos e cadastros** → ciclo 2025 → **Excluir o ciclo 2025**, digitando **2024** | Recusado: "digite o ano do ciclo (2025)" | |
+| 13.4 | Mesmo, digitando 2025 **sem** justificativa | Recusado: ciclo publicado exige justificativa | |
+| 13.5 | Com justificativa e ano 2025 | "Ciclo 2025 excluído. Backup: ods_….db"; o arquivo aparece em `backups/teste/` | |
+| 13.6 | (opcional) Restaurar esse backup (bloco 11, comandos B) | O ciclo 2025 volta inteiro | |
+
+---
+
 ## Ao terminar
 
 - Parar o ambiente de teste (os dados de teste ficam guardados para outro dia):

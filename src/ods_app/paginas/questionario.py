@@ -80,11 +80,13 @@ def pagina() -> None:
             if atual.status == "rascunho"
             else f"Enviado em {atual.enviado_em:%d/%m/%Y %H:%M}"
         )
-    marcador = f"carregado_{pid}"
-    if not st.session_state.get(marcador):
-        for meta, valor in salvos.items():
+    # As respostas de cada programa ficam guardadas numa chave própria: o Streamlit apaga os
+    # valores dos botões de um programa quando ele sai da tela (troca no seletor), e sem
+    # esta cópia a tela voltaria vazia — e "Salvar rascunho" gravaria o vazio.
+    guardadas = st.session_state.setdefault(f"respostas_{pid}", dict(salvos))
+    for meta, valor in guardadas.items():
+        if valor and _chave(pid, meta) not in st.session_state:
             st.session_state[_chave(pid, meta)] = valor
-        st.session_state[marcador] = True
     if situacao:
         st.caption(situacao)
 
@@ -116,9 +118,10 @@ def pagina() -> None:
                     st.info(f"**{escolha}:** {estado.md(m.criterios[escolha])}")
                 st.divider()
 
+    respostas = {m: st.session_state.get(_chave(pid, m)) for m in metas}
+    guardadas.update(respostas)
     if not aberta:
         return
-    respostas = {m: st.session_state.get(_chave(pid, m)) for m in metas}
     completas = {m: v for m, v in respostas.items() if v}
     confirmar_na = True
     if len(completas) == len(metas) and todas_nao_se_aplica(completas):

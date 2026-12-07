@@ -123,3 +123,93 @@ def test_pagina_de_pendencias_com_codigo_invalido(banco):
     textos = " ".join(e.label for e in at.expander)
     assert "Programa sem código" in textos and "nan" not in textos.lower()
     assert "000000001" in textos  # a de concordância também aparece
+
+
+def _pagina_questionario():
+    """Executada pelo AppTest: abre o Questionário já logado (administrador)."""
+    from datetime import UTC, datetime
+
+    import streamlit as st
+
+    from ods_app.paginas import questionario
+
+    st.session_state.setdefault("usuario_id", 1)
+    st.session_state["ultimo_uso"] = datetime.now(UTC)
+    questionario.pagina()
+
+
+def test_questionario_mantem_respostas_ao_trocar_de_programa(banco):
+    """Erro 1 do roteiro 2025: ao trocar de programa e voltar, o rascunho sumia da tela."""
+    from ods_core.banco.cadastros import adicionar_programa, criar_ciclo, mudar_estado
+    from ods_core.banco.coleta import metas_do_ciclo, salvar_resposta
+    from ods_core.banco.modelos import Organizacao
+    from ods_core.banco.referencia import importar_base_referencia
+    from ods_core.referencia import base_padrao
+
+    motor, _ = banco
+    with fabrica_sessoes(motor)() as s:
+        org = s.scalar(select(Organizacao))
+        versao = importar_base_referencia(s, base_padrao())
+        ciclo = criar_ciclo(s, org, 2025, ref_versao_id=versao.id)
+        admin = s.scalar(select(Usuario))
+        p1 = adicionar_programa(s, ciclo, "000000001", "Programa Um", None, admin, [admin])
+        adicionar_programa(s, ciclo, "000000002", "Programa Dois", None, admin, [admin])
+        mudar_estado(s, ciclo, "coleta_aberta")
+        metas = metas_do_ciclo(s, ciclo)
+        salvar_resposta(s, ciclo, p1, admin, dict.fromkeys(metas[:10], "Alta"))
+        s.commit()
+
+    def respondidas(at):
+        return next(p.text for p in at.get("progress") if "metas respondidas" in p.text)
+
+    at = AppTest.from_function(_pagina_questionario).run(timeout=30)
+    assert not at.exception, at.exception
+    assert respondidas(at).startswith("10 de")
+    seletor = at.selectbox[0]
+    um, dois = seletor.options
+    at = seletor.select(dois).run(timeout=30)
+    assert respondidas(at).startswith("0 de")
+    at.radio[0].set_value("Média")  # responde algo no programa 2
+    at = at.run(timeout=30)
+    at = at.selectbox[0].select(um).run(timeout=30)
+    assert respondidas(at).startswith("10 de"), "rascunho do programa 1 sumiu"
+    at = at.selectbox[0].select(dois).run(timeout=30)
+    assert respondidas(at).startswith("1 de"), "resposta não salva do programa 2 sumiu"
+
+
+def _pagina_ciclos():
+    from datetime import UTC, datetime
+
+    import streamlit as st
+
+    from ods_app.paginas import ciclos
+
+    st.session_state.setdefault("usuario_id", 1)
+    st.session_state["ultimo_uso"] = datetime.now(UTC)
+    ciclos.pagina()
+
+
+def test_excluir_ciclo_pela_tela(banco, tmp_path, monkeypatch):
+    """Melhoria M3: ano errado é recusado; ano certo apaga, com backup."""
+    from ods_app.paginas import ciclos
+    from ods_core.banco.cadastros import criar_ciclo
+    from ods_core.banco.modelos import Ciclo, Organizacao
+
+    monkeypatch.setattr(ciclos, "PASTA_BACKUP", str(tmp_path / "bk"))
+    motor, _ = banco
+    with fabrica_sessoes(motor)() as s:
+        criar_ciclo(s, s.scalar(select(Organizacao)), 2026)
+        s.commit()
+    at = AppTest.from_function(_pagina_ciclos).run(timeout=30)
+    assert not at.exception, at.exception
+    campo = next(t for t in at.text_input if "digite o ano" in t.label)
+    campo.input("2025")
+    at = next(b for b in at.button if b.label == "Excluir definitivamente").click().run(timeout=30)
+    assert any("digite o ano" in e.value for e in at.error)
+    next(t for t in at.text_input if "digite o ano" in t.label).input("2026")
+    at = next(b for b in at.button if b.label == "Excluir definitivamente").click().run(timeout=30)
+    assert not at.exception, at.exception
+    assert any("Ciclo 2026 excluído" in m.value for m in at.success)
+    with fabrica_sessoes(motor)() as s:
+        assert s.scalar(select(Ciclo)) is None
+    assert len(list((tmp_path / "bk").glob("ods_*.db"))) == 1

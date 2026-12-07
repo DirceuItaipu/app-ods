@@ -73,6 +73,35 @@ o mapa perceptual e o dendrograma.
 9. **Painel de resultados → Exportar**: relatório técnico (Word e PDF), Excel, CSV e o formato
    do Power BI usado em 2023/2024. Gestores anonimizados por padrão (LGPD).
 
+### Atualizar o painel do Power BI
+
+O app **não gera o arquivo `.pbix`**: esse é um formato fechado da Microsoft, que só o Power BI
+Desktop cria com segurança. O app gera os **dados** no mesmo formato dos CSVs usados em
+2023/2024, e o seu `.pbix` passa a ler os dados novos:
+
+1. **Painel de resultados → Exportar → Preparar arquivos → Power BI — formato 2023/2024 (zip)**.
+   Descompacte o zip numa pasta fixa (ex.: `Documentos\ODS\2025\`). Ele contém
+   `ods_programas.csv` e um CSV por nível da estrutura (ex.: `ods_diretoria.csv`), separados
+   por **ponto e vírgula**, em UTF-8.
+2. Abra o `.pbix` no Power BI Desktop → **Página Inicial → Transformar dados → Configurações da
+   fonte de dados**.
+3. Selecione cada CSV antigo → **Alterar Fonte… → Procurar** → escolha o CSV novo de mesmo nome
+   → **OK** → **Fechar**.
+4. **Página Inicial → Atualizar**. Salve o `.pbix` com outro nome (ex.: `ODS_2025.pbix`).
+
+Para mostrar **vários anos** juntos: cada CSV traz a coluna `Ano`. No editor do Power Query,
+importe os CSVs de cada ano e use **Página Inicial → Acrescentar consultas** para empilhá-los;
+os gráficos podem então filtrar por `Ano`.
+
+### Excluir um ciclo
+
+**Ciclos e cadastros** → (escolha o ciclo na barra lateral) → **Excluir o ciclo AAAA**, no fim
+da página. Apaga o ciclo e tudo o que pertence a ele (programas, unidades, respostas,
+processamentos, revisões, links); usuários e a base ODS ficam. Para confirmar, digite o ano.
+Ciclos **publicados** exigem justificativa. Antes de apagar, o app grava um **backup** do banco
+na pasta `backups/` (para desfazer, restaure esse arquivo como no guia de instalação), e a
+exclusão fica registrada na trilha de auditoria.
+
 ### Usuários
 Em **Usuários**, crie contas de gerência e leitor com senha inicial, altere perfis, desative
 contas ou redefina senhas. Gestores normalmente entram pelo link e não precisam de senha.
