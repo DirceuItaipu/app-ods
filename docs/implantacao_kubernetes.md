@@ -37,10 +37,10 @@
 Use sempre uma versão marcada (tag), não a ramificação principal:
 
 ```bash
-git clone --branch v0.1.0 https://github.com/DirceuItaipu/app-ods.git
+git clone --branch v0.1.1 https://github.com/DirceuItaipu/app-ods.git
 cd app-ods
-docker build -t registro.empresa.org/app-ods:0.1.0 .
-docker push registro.empresa.org/app-ods:0.1.0
+docker build -t registro.empresa.org/app-ods:0.1.1 .
+docker push registro.empresa.org/app-ods:0.1.1
 ```
 
 O CI do repositório já constrói a imagem e roda os testes, a análise de segurança (bandit) e a

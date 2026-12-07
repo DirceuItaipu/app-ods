@@ -41,6 +41,15 @@ Depois de público, qualquer pessoa vê o código **e todo o histórico**.
 - Em **About** (página do repositório), informe a descrição e os tópicos (`ods`, `agenda-2030`,
   `streamlit`, `analise-de-correspondencia`).
 - Ative **Issues** para receber relatos de outras organizações.
-- Crie uma *release* `v0.1.0` com o resumo da [nota metodológica](nota_metodologica.md).
+- *Release* `v0.1.0` (07/12/2026): primeira versão pública, com o resumo da
+  [nota metodológica](nota_metodologica.md) e o PDF do TCC anexado.
+
+## Novas versões
+
+1. Atualize a versão em `pyproject.toml` e em `src/ods_core/__init__.py` (ex.: `0.1.2`), e
+   nas imagens de exemplo de `deploy/kubernetes/` e em `docs/implantacao_kubernetes.md`.
+2. Commit, `git push` e CI verde.
+3. `gh release create v0.1.2 --target main --title "v0.1.2" --notes "…"`: a release cria a
+   tag e os pacotes `.zip`/`.tar.gz` do código.
 - Licenças: código **GNU AGPL v3 ou posterior** ([LICENSE](../LICENSE)); documentação e nota
   metodológica **CC BY-SA 4.0**.
