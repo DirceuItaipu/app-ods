@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from ods_app import estado
+from ods_app import estado, marca
 from ods_app.paginas import (
     andamento,
     ciclos,
@@ -20,7 +20,8 @@ from ods_app.paginas import (
 from ods_core import __version__
 from ods_core.banco.acesso import pode
 
-st.set_page_config(page_title="App ODS", page_icon="🌍", layout="wide")
+st.set_page_config(page_title="App ODS", page_icon=marca.roda(), layout="wide")
+st.logo(marca.logo_menu(), size="large", icon_image=marca.roda())
 
 erro_link = estado.tratar_link_de_acesso()
 if erro_link:
@@ -96,4 +97,5 @@ else:
             st.rerun()
         st.caption(f"Versão {__version__}")
 
+st.html(marca.faixa_topo())
 pagina.run()

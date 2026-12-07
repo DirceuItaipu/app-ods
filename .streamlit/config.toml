@@ -1,0 +1,4 @@
+# Configuração do Streamlit lida a partir da pasta onde o app é iniciado (raiz do projeto).
+[server]
+# Serve src/ods_app/static/ (ícones dos ODS) em app/static/, com cache do navegador.
+enableStaticServing = true

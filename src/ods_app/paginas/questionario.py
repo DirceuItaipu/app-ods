@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from ods_app import estado
+from ods_app import estado, marca
 from ods_core.banco.acesso import ErroAcesso
 from ods_core.banco.coleta import (
     ErroColeta,
@@ -97,8 +97,10 @@ def pagina() -> None:
     abas = st.tabs([f"ODS {p.ods}" for p in paginas])
     for aba, p in zip(abas, paginas, strict=True):
         with aba:
-            st.subheader(f"{p.ods}. {p.nome}")
-            st.caption(
+            icone, titulo = st.columns([1, 11], vertical_alignment="center")
+            icone.image(str(marca.arquivo_icone(p.ods)), width=88)
+            titulo.subheader(f"{p.ods}. {p.nome}")
+            titulo.caption(
                 f"{estado.md(p.descricao)} · [Indicadores na plataforma ODS Brasil]({p.url})"
             )
             for m in p.metas:
