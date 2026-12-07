@@ -22,7 +22,7 @@ spec:
         fsGroup: 1000        # permite gravar nos volumes
       containers:
         - name: app
-          image: registro.exemplo.org/app-ods:0.1.1   # AJUSTE: imagem no registro interno
+          image: registro.exemplo.org/app-ods:0.1.2   # AJUSTE: imagem no registro interno
           ports:
             - name: http
               containerPort: 8501
@@ -49,7 +49,7 @@ spec:
         # Backup diário do banco (cópia consistente, segura com o app no ar); guarda 30 dias.
         # Copie a pasta de backups para fora do cluster pela rotina de backup da empresa.
         - name: backup-diario
-          image: registro.exemplo.org/app-ods:0.1.1   # AJUSTE: a mesma imagem
+          image: registro.exemplo.org/app-ods:0.1.2   # AJUSTE: a mesma imagem
           command: ["/bin/sh", "-c"]
           args:
             - |

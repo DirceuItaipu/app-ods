@@ -21,7 +21,7 @@ spec:
     fsGroup: 1000
   containers:
     - name: restaura
-      image: registro.exemplo.org/app-ods:0.1.1   # AJUSTE: a mesma imagem do app
+      image: registro.exemplo.org/app-ods:0.1.2   # AJUSTE: a mesma imagem do app
       env:
         - name: ARQUIVO
           value: ARQUIVO.db                        # AJUSTE
