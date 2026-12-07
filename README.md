@@ -8,6 +8,10 @@ O app automatiza uma metodologia baseada em aprendizado de máquina não supervi
 coleta das respostas dos gestores, limpeza, concordância entre respondentes, teste de
 significância, classificação automática, revisão, agregação por nível hierárquico e relatórios.
 
+A metodologia vem do TCC **"Machine learning não supervisionado na análise da aderência de
+variáveis qualitativas em programas socioambientais"** (MBA em Data Science e Analytics,
+USP/ESALQ, 2025): [leia o PDF](https://github.com/DirceuItaipu/app-ods/releases/download/v0.1.0/TCC_Machado_Junior_2025.pdf).
+
 > **Status:** versão 0.1 — coleta, processamento, agregação, painel e relatórios completos.
 
 ## Documentação

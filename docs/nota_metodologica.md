@@ -2,8 +2,9 @@
 
 > Licenciada sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br).
 > Base: MACHADO JÚNIOR, D. M. *Machine learning não supervisionado na análise da aderência de
-> variáveis qualitativas em programas socioambientais*. Trabalho de conclusão de curso —
-> USP/ESALQ, 2025. Aplicada na Itaipu Binacional nos ciclos 2023 e 2024.
+> variáveis qualitativas em programas socioambientais*. Trabalho de conclusão de curso (MBA em
+> Data Science e Analytics) — USP/ESALQ, 2025. Orientadora: Jéssica Eloá Poletto.
+> [PDF do TCC](https://github.com/DirceuItaipu/app-ods/releases/download/v0.1.0/TCC_Machado_Junior_2025.pdf). Aplicada na Itaipu Binacional nos ciclos 2023 e 2024.
 
 ## 1. Pergunta
 
