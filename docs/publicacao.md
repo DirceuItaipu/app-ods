@@ -13,12 +13,14 @@
        --publicados dados_privados/publicados_2023_2024.csv
    ```
 
-   Revise cada arquivo apontado. Situação em 04/12/2026: nenhum código de programa real nem
-   e-mail; nomes fictícios dos testes ("Ana Souza", "Beto Lima"…) coincidem com sobrenomes
-   comuns; duas siglas reais de área/subárea em versões antigas (de 04/12/2026) de um teste e
-   da documentação do reprocessamento — já substituídas por siglas genéricas na versão atual,
-   mas presentes no histórico; menções à Itaipu mantidas por decisão do mantenedor (a
-   metodologia já foi apresentada publicamente). Nenhum dado pessoal.
+   Planilhas que não são exports do Cognito (ex.: comparações) são ignoradas com aviso.
+   Revise cada arquivo apontado. Situação em 07/12/2026 (375 objetos): nenhum código de
+   programa real nem e-mail; "Itaipu" (menções mantidas por decisão do mantenedor; a
+   metodologia já foi apresentada publicamente); nomes fictícios dos testes ("Ana Souza",
+   "Beto Lima", "João Silva") que coincidem com sobrenomes comuns; duas siglas reais de
+   área/subárea em versões antigas (de 04/12/2026) de um teste, do módulo de reprocessamento
+   histórico e da documentação — já substituídas por siglas genéricas na versão atual, mas
+   presentes no histórico. Nenhum dado pessoal.
 2. **`dados_privados/`, `dados/`, `backups/`** nunca podem estar no histórico
    (`git log --all -- dados_privados` deve voltar vazio).
 3. CI verde no último commit.

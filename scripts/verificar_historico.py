@@ -82,6 +82,9 @@ def main() -> int:
     programas, gestores, areas = [], [], []
     for f in args.exports:
         df = pd.read_excel(f, dtype=object)
+        if not {"ProgramaAção", "Gestor", "ÁreaGestora"} <= set(df.columns):
+            print(f"Ignorado (não é export do Cognito): {f}")
+            continue
         programas += list(df["ProgramaAção"].dropna())
         gestores += list(df["Gestor"].dropna())
         areas += list(df["ÁreaGestora"].dropna())
